@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { GlobeStage } from '@/components/globe/GlobeStage';
 import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
 import { JourneyExplorer } from '@/components/journey/JourneyExplorer';
+import { FullscreenButton } from '@/components/FullscreenButton';
 import { DEFAULT_ORIGIN, MOCK_TRIPS } from '@/lib/mockTrips';
 import {
   loadSavedTrips,
@@ -286,6 +287,7 @@ export default function HomePage() {
       {/* Layer 20: Onboarding Vibe Deck Wizard (Track 2) */}
       {phase === 'onboarding' && (
         <section className="pointer-events-none relative z-20 flex min-h-screen w-full items-center justify-center p-4 sm:p-6">
+          <FullscreenButton />
           <OnboardingWizard
             initialRequest={lastRequest ?? undefined}
             isSubmitting={false}

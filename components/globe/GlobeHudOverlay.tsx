@@ -14,6 +14,7 @@ import {
 import type { AppPhase, StartLocation, TripPlan } from '@/types/trip';
 import { formatCoordinates } from './geoUtils';
 import type { GlobeThemeMode } from './GlobeCanvas';
+import { FullscreenButton } from '@/components/FullscreenButton';
 
 const SPINNING_MESSAGES = [
   'Charting unexpected routes across the globe…',
@@ -290,6 +291,7 @@ export function GlobeHudOverlay({
                   <Play className="h-3.5 w-3.5" />
                 )}
               </button>
+              <FullscreenButton compact />
             </div>
           </motion.div>
         )}
