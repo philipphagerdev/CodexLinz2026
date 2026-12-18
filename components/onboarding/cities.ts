@@ -1,0 +1,38 @@
+import type { StartLocation } from '@/types/trip';
+
+export const CITIES: StartLocation[] = [
+  { name: 'Linz, Austria', country: 'Austria', lat: 48.3069, lng: 14.2858 },
+  { name: 'Vienna, Austria', country: 'Austria', lat: 48.2082, lng: 16.3738 },
+  { name: 'Salzburg, Austria', country: 'Austria', lat: 47.8095, lng: 13.055 },
+  { name: 'Graz, Austria', country: 'Austria', lat: 47.0707, lng: 15.4395 },
+  { name: 'Munich, Germany', country: 'Germany', lat: 48.1351, lng: 11.582 },
+  { name: 'Berlin, Germany', country: 'Germany', lat: 52.52, lng: 13.405 },
+  { name: 'Hamburg, Germany', country: 'Germany', lat: 53.5511, lng: 9.9937 },
+  { name: 'Frankfurt, Germany', country: 'Germany', lat: 50.1109, lng: 8.6821 },
+  { name: 'Zurich, Switzerland', country: 'Switzerland', lat: 47.3769, lng: 8.5417 },
+  { name: 'Geneva, Switzerland', country: 'Switzerland', lat: 46.2044, lng: 6.1432 },
+  { name: 'Prague, Czechia', country: 'Czechia', lat: 50.0755, lng: 14.4378 },
+  { name: 'Budapest, Hungary', country: 'Hungary', lat: 47.4979, lng: 19.0402 },
+  { name: 'Bratislava, Slovakia', country: 'Slovakia', lat: 48.1486, lng: 17.1077 },
+  { name: 'Ljubljana, Slovenia', country: 'Slovenia', lat: 46.0569, lng: 14.5058 },
+  { name: 'Zagreb, Croatia', country: 'Croatia', lat: 45.815, lng: 15.9819 },
+  { name: 'Venice, Italy', country: 'Italy', lat: 45.4408, lng: 12.3155 },
+  { name: 'Milan, Italy', country: 'Italy', lat: 45.4642, lng: 9.19 },
+  { name: 'Rome, Italy', country: 'Italy', lat: 41.9028, lng: 12.4964 },
+  { name: 'Paris, France', country: 'France', lat: 48.8566, lng: 2.3522 },
+  { name: 'London, United Kingdom', country: 'United Kingdom', lat: 51.5072, lng: -0.1276 },
+  { name: 'Amsterdam, Netherlands', country: 'Netherlands', lat: 52.3676, lng: 4.9041 },
+  { name: 'Copenhagen, Denmark', country: 'Denmark', lat: 55.6761, lng: 12.5683 },
+  { name: 'Stockholm, Sweden', country: 'Sweden', lat: 59.3293, lng: 18.0686 },
+  { name: 'Barcelona, Spain', country: 'Spain', lat: 41.3874, lng: 2.1686 },
+  { name: 'Lisbon, Portugal', country: 'Portugal', lat: 38.7223, lng: -9.1393 },
+  { name: 'Athens, Greece', country: 'Greece', lat: 37.9838, lng: 23.7275 },
+  { name: 'Istanbul, Türkiye', country: 'Türkiye', lat: 41.0082, lng: 28.9784 },
+  { name: 'New York, United States', country: 'United States', lat: 40.7128, lng: -74.006 },
+  { name: 'Los Angeles, United States', country: 'United States', lat: 34.0522, lng: -118.2437 },
+  { name: 'Tokyo, Japan', country: 'Japan', lat: 35.6762, lng: 139.6503 },
+  { name: 'Singapore, Singapore', country: 'Singapore', lat: 1.3521, lng: 103.8198 },
+  { name: 'Sydney, Australia', country: 'Australia', lat: -33.8688, lng: 151.2093 },
+];
+
+export const QUICK_PICK_NAMES = ['Linz', 'Vienna', 'Munich', 'Zurich', 'London', 'New York'];
