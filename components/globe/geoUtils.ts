@@ -124,7 +124,7 @@ export function computeStopFocus(point: GeoPoint): CameraTarget {
   return {
     lat: point.lat,
     lng: normalizeLng(point.lng),
-    altitude: 1.05,
+    altitude: 0.68,
   };
 }
 

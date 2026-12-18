@@ -126,7 +126,7 @@ export function StopDetailDrawer({
               <div
                 role="tablist"
                 aria-label="Place categories"
-                className="flex flex-wrap gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] p-1.5"
+                className="grid grid-cols-4 gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1"
               >
                 {tabs.map(({ key, label, icon: Icon, color, bg }) => {
                   const active = tab === key;
@@ -137,15 +137,15 @@ export function StopDetailDrawer({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setTab(key)}
-                      className={`relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border px-2.5 py-2 text-xs font-semibold transition ${
+                      className={`relative inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-semibold transition ${
                         active
                           ? `${bg} ${color}`
                           : 'border-transparent text-slate-400 hover:bg-white/5 hover:text-white'
                       }`}
                     >
-                      <Icon size={14} />
-                      <span>{label}</span>
-                      <span className="rounded-full bg-black/25 px-1.5 py-0.2 text-[10px] tabular-nums opacity-85">
+                      <Icon size={13} className="shrink-0" />
+                      <span className="truncate">{label}</span>
+                      <span className="rounded-full bg-black/25 px-1.5 text-[10px] tabular-nums opacity-85">
                         {counts[key]}
                       </span>
                     </button>

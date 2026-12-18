@@ -69,16 +69,16 @@ export function GlobeCanvas({
     onRoutePlaybackEndRef.current = onRoutePlaybackEnd;
   }, [onSelectStop, onRoutePlaybackEnd]);
 
-  const isDesktop = dimensions.width >= 1024;
+  const hasSideDrawer = dimensions.width >= 768;
   const transitionMs = prefersReducedMotion ? 250 : 1100;
 
-  // Shift globe cleanly left in exploring mode on desktop so it sits centered beside Track 3's 440px drawer
+  // Shift globe cleanly left in exploring mode so route & pins center in the open space beside the 440px right drawer
   const globeOffset = useMemo<[number, number]>(() => {
-    if (phase === 'exploring' && isDesktop) {
-      return [-Math.min(210, Math.round(dimensions.width * 0.14)), -12];
+    if (phase === 'exploring' && hasSideDrawer) {
+      return [-Math.min(220, Math.round(dimensions.width * 0.22)), -12];
     }
     return [0, 0];
-  }, [phase, isDesktop, dimensions.width]);
+  }, [phase, hasSideDrawer, dimensions.width]);
 
   // Responsive canvas sizing via ResizeObserver
   useEffect(() => {
@@ -383,6 +383,7 @@ export function GlobeCanvas({
     const wrapper = document.createElement('div');
     wrapper.style.pointerEvents = 'none';
     wrapper.style.transform = 'translate(-50%, -120%)';
+    wrapper.style.zIndex = datum.isActive ? '30' : datum.kind === 'origin' ? '20' : '10';
 
     const btn = document.createElement('button');
     btn.type = 'button';
