@@ -28,8 +28,11 @@ export default function HomePage() {
   const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setSavedTrips(loadSavedTrips());
+    const syncTimer = setTimeout(() => {
+      setSavedTrips(loadSavedTrips());
+    }, 0);
     return () => {
+      clearTimeout(syncTimer);
       if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
     };
   }, []);
@@ -197,10 +200,7 @@ export default function HomePage() {
         trip={trip}
         activeStopIndex={activeStopIndex}
         isPlayingRoute={isPlayingRoute}
-        onSelectStop={(idx) => {
-          setIsPlayingRoute(false);
-          setActiveStopIndex(idx);
-        }}
+        onSelectStop={(idx) => setActiveStopIndex(idx)}
         onRoutePlaybackEnd={() => setIsPlayingRoute(false)}
       />
 
