@@ -148,7 +148,31 @@ export function OnboardingWizard({
   const originShort = origin.name.split(',')[0] ?? origin.name;
 
   return (
-    <div className="pointer-events-auto relative mx-auto w-full max-w-[680px]">
+    <>
+      {/* Full-bleed papercraft diorama backdrop for Step 1 only */}
+      <AnimatePresence>
+        {step === 0 && (
+          <motion.div
+            key="step-1-backdrop"
+            aria-hidden="true"
+            initial={{ opacity: 0, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 1.02 }}
+            transition={{ duration: 0.45, ease: 'easeOut' }}
+            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/onboarding-bg.jpg"
+              alt=""
+              className="h-full w-full object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.12),rgba(5,10,31,0.18)_100%)]" />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[680px]">
       {/* High-contrast 3D stacked boarding-card depth layers (Royal Blue #0057FF + Electric Emerald #00B87C) */}
       <div
         aria-hidden="true"
@@ -294,7 +318,8 @@ export function OnboardingWizard({
           </motion.div>
         </AnimatePresence>
       </div>
-    </div>
+      </div>
+    </>
   );
 }
 
