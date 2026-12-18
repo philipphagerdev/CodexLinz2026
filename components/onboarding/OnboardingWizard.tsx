@@ -150,25 +150,27 @@ export function OnboardingWizard({
   const isFirstSlide = step === 0;
 
   return (
-    <>
+    <div className="pointer-events-auto fixed inset-0 z-20 flex min-h-screen w-full items-center justify-center overflow-y-auto px-4 py-6 sm:px-8">
+      {/* Shared full-bleed papercraft diorama background across all onboarding steps (1–6) */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/onboarding-bg.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 h-full w-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 transition-opacity duration-300 ${
+          isFirstSlide
+            ? 'bg-[radial-gradient(ellipse_62%_78%_at_50%_52%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_62%,rgba(255,255,255,0.04)_100%)]'
+            : 'bg-[radial-gradient(ellipse_70%_80%_at_50%_50%,rgba(255,255,255,0.22)_0%,rgba(5,10,31,0.16)_100%)]'
+        }`}
+      />
+
       {isFirstSlide ? (
         /* Step 1: Full-screen integrated landing slide — diorama IS the slide canvas, no outer card box */
-        <div className="pointer-events-auto fixed inset-0 z-20 flex min-h-screen w-full items-center justify-center overflow-y-auto px-4 py-6 sm:px-8">
-          {/* Full-bleed papercraft diorama canvas */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/onboarding-bg.jpg"
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 h-full w-full object-cover object-center"
-          />
-          {/* Soft center luminous wash so typography stays razor-sharp while edges show full diorama depth */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_62%_78%_at_50%_52%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_62%,rgba(255,255,255,0.04)_100%)]"
-          />
-
-          <div className="relative z-10 mx-auto w-full max-w-[660px] text-[#050A1F]">
+        <div className="relative z-10 mx-auto w-full max-w-[660px] text-[#050A1F]">
             {/* Interactive Live Boarding-Pass Header */}
             <header className="mb-5">
               <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -268,7 +270,6 @@ export function OnboardingWizard({
               />
             </motion.div>
           </div>
-        </div>
       ) : (
         <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[680px]">
       {/* High-contrast 3D stacked boarding-card depth layers (Royal Blue #0057FF + Electric Emerald #00B87C) */}
@@ -418,7 +419,7 @@ export function OnboardingWizard({
       </div>
       </div>
       )}
-    </>
+    </div>
   );
 }
 
