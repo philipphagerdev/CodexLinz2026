@@ -103,6 +103,7 @@ function OptionCard({
   emoji,
   src,
   accent,
+  compact,
   selected,
   onClick,
 }: {
@@ -110,6 +111,7 @@ function OptionCard({
   emoji: string;
   src: string;
   accent: 'royal' | 'emerald';
+  compact?: boolean;
   selected: boolean;
   onClick: () => void;
 }) {
@@ -137,7 +139,11 @@ function OptionCard({
           : 'border-slate-200 shadow-[0_8px_22px_rgba(5,10,31,0.1)] hover:border-slate-300'
       }`}
     >
-      <div className="relative h-36 w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#0057FF] to-[#050A1F] sm:h-44">
+      <div
+        className={`relative w-full overflow-hidden rounded-[20px] bg-gradient-to-br from-[#0057FF] to-[#050A1F] ${
+          compact ? 'h-32 sm:h-36' : 'h-48 sm:h-56'
+        }`}
+      >
         {!imageFailed && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -200,7 +206,8 @@ export function VibeQuestionStep({
   };
 
   return (
-    <div>
+    <div className="flex flex-1 flex-col justify-between pb-1">
+      <div>
       {/* Question Header */}
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
@@ -231,6 +238,7 @@ export function VibeQuestionStep({
           emoji={question.leftEmoji}
           src={question.imageLeft}
           accent="royal"
+          compact={index === 4}
           selected={value < 45}
           onClick={() => onChange(question.key, 15)}
         />
@@ -239,6 +247,7 @@ export function VibeQuestionStep({
           emoji={question.rightEmoji}
           src={question.imageRight}
           accent="emerald"
+          compact={index === 4}
           selected={value > 55}
           onClick={() => onChange(question.key, 85)}
         />
@@ -331,8 +340,10 @@ export function VibeQuestionStep({
         </div>
       )}
 
+      </div>
+
       {/* Tactile Footer Action Pills */}
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+      <div className="mt-4 flex shrink-0 flex-wrap items-center justify-between gap-2.5">
         <button
           type="button"
           onClick={onBack}

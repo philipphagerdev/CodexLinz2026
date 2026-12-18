@@ -173,13 +173,13 @@ export function OnboardingWizard({
           className="pointer-events-none absolute -inset-x-1.5 -bottom-1.5 top-2.5 rotate-[0.6deg] rounded-[34px] border border-white/80 bg-white/80 shadow-xl backdrop-blur-md"
         />
 
-        <div className="relative overflow-hidden rounded-[32px] border-2 border-white bg-white/97 p-5 text-[#050A1F] shadow-[0_32px_90px_rgba(2,10,30,0.42),0_0_0_1px_rgba(0,87,255,0.2)] backdrop-blur-2xl sm:p-7">
+        <div className="relative flex h-[min(730px,calc(100vh-2.5rem))] flex-col overflow-hidden rounded-[32px] border-2 border-white bg-white/97 p-5 text-[#050A1F] shadow-[0_32px_90px_rgba(2,10,30,0.42),0_0_0_1px_rgba(0,87,255,0.2)] backdrop-blur-2xl sm:p-7">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#0057FF] via-[#007BFF] to-[#00B87C]"
           />
 
-          <header className="mb-5 pt-1">
+          <header className="mb-4 shrink-0 pt-1">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0057FF]/20 bg-[#050A1F] px-3.5 py-1.5 text-xs font-extrabold tracking-wider text-white shadow-md">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -257,51 +257,55 @@ export function OnboardingWizard({
             </nav>
           </header>
 
-          <AnimatePresence mode="wait" initial={false} custom={direction}>
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, x: direction * 24, scale: 0.985 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: direction * -24, scale: 0.985 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {step === 0 ? (
-                <GuardrailsStep
-                  origin={origin}
-                  budgetEur={budgetEur}
-                  durationDays={durationDays}
-                  isRoundtrip={isRoundtrip}
-                  isSubmitting={isSubmitting}
-                  onOriginChange={updateOrigin}
-                  onBudgetChange={setBudgetEur}
-                  onDurationChange={setDurationDays}
-                  onRoundtripChange={setIsRoundtrip}
-                  onNext={() => goToStep(1)}
-                />
-              ) : (
-                <motion.div
-                  key={shuffleKey}
-                  animate={
-                    shuffleKey
-                      ? { rotate: [0, -1.2, 1.2, 0], scale: [1, 1.015, 1] }
-                      : {}
-                  }
-                  transition={{ duration: 0.32 }}
-                >
-                  <VibeQuestionStep
-                    index={step - 1}
-                    preferences={preferences}
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            <AnimatePresence mode="wait" initial={false} custom={direction}>
+              <motion.div
+                key={step}
+                initial={{ opacity: 0, x: direction * 24, scale: 0.985 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                exit={{ opacity: 0, x: direction * -24, scale: 0.985 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="flex min-h-full flex-col"
+              >
+                {step === 0 ? (
+                  <GuardrailsStep
+                    origin={origin}
+                    budgetEur={budgetEur}
+                    durationDays={durationDays}
+                    isRoundtrip={isRoundtrip}
                     isSubmitting={isSubmitting}
-                    onChange={updatePreference}
-                    onBack={goBack}
-                    onNext={advance}
-                    onRandomize={randomize}
-                    onDemo={demo}
+                    onOriginChange={updateOrigin}
+                    onBudgetChange={setBudgetEur}
+                    onDurationChange={setDurationDays}
+                    onRoundtripChange={setIsRoundtrip}
+                    onNext={() => goToStep(1)}
                   />
-                </motion.div>
-              )}
-            </motion.div>
-          </AnimatePresence>
+                ) : (
+                  <motion.div
+                    key={shuffleKey}
+                    animate={
+                      shuffleKey
+                        ? { rotate: [0, -1.2, 1.2, 0], scale: [1, 1.015, 1] }
+                        : {}
+                    }
+                    transition={{ duration: 0.32 }}
+                    className="flex min-h-full flex-1 flex-col"
+                  >
+                    <VibeQuestionStep
+                      index={step - 1}
+                      preferences={preferences}
+                      isSubmitting={isSubmitting}
+                      onChange={updatePreference}
+                      onBack={goBack}
+                      onNext={advance}
+                      onRandomize={randomize}
+                      onDemo={demo}
+                    />
+                  </motion.div>
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </div>

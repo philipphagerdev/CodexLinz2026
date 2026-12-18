@@ -93,9 +93,10 @@ export function GuardrailsStep(props: Props) {
   const originCity = props.origin.name.split(',')[0] ?? props.origin.name;
 
   return (
-    <div>
+    <div className="flex flex-1 flex-col justify-between pb-1">
+      <div>
       {/* Crisp Title Row */}
-      <div className="mb-5">
+      <div className="mb-3.5">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0057FF] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm">
           <span>01 · Departure & Guardrails</span>
         </div>
@@ -191,7 +192,7 @@ export function GuardrailsStep(props: Props) {
       </div>
 
       {/* Budget & Duration Sharp Cards */}
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {/* Budget Card */}
         <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
           <div className="flex items-center justify-between gap-2">
@@ -358,7 +359,7 @@ export function GuardrailsStep(props: Props) {
       </div>
 
       {/* Sliding Sharp Roundtrip vs One-Way Switch */}
-      <div className="mt-4 rounded-3xl border-2 border-slate-200/90 bg-white p-2.5 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
+      <div className="mt-3 rounded-3xl border-2 border-slate-200/90 bg-white p-2 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
         <div className="relative grid grid-cols-2 gap-1.5 rounded-full bg-slate-100 p-1">
           {[true, false].map((roundtrip) => {
             const active = props.isRoundtrip === roundtrip;
@@ -420,6 +421,8 @@ export function GuardrailsStep(props: Props) {
         </div>
       </div>
 
+      </div>
+
       {/* Sharp Tactile 3D Primary CTA */}
       <motion.button
         type="button"
@@ -427,7 +430,7 @@ export function GuardrailsStep(props: Props) {
         whileTap={{ y: 2 }}
         disabled={props.isSubmitting}
         onClick={props.onNext}
-        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#0057FF] px-6 py-3.5 text-sm font-black tracking-wide text-white shadow-[0_6px_0_#003BB5,0_16px_34px_rgba(0,87,255,0.42)] transition hover:bg-[#004BE0] active:shadow-[0_2px_0_#003BB5] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-4 flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#0057FF] px-6 py-3.5 text-sm font-black tracking-wide text-white shadow-[0_6px_0_#003BB5,0_16px_34px_rgba(0,87,255,0.42)] transition hover:bg-[#004BE0] active:shadow-[0_2px_0_#003BB5] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span>Pick My Travel Vibe</span>
         <ArrowRight className="h-4 w-4" />
