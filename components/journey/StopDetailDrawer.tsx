@@ -64,8 +64,8 @@ export function StopDetailDrawer({ trip, activeStopIndex, onSelectStop }: Pick<J
           <div className="rounded-2xl border border-sky-400/20 bg-sky-400/5 p-4"><h3 className="text-sm font-semibold text-sky-300">Why this trip fits you</h3><p className="mt-2 text-sm leading-relaxed text-slate-300">{trip.vibeSummary}</p></div>
           <BudgetBar budget={trip.budget} />
           <h3 className="text-xs font-semibold uppercase tracking-[.18em] text-slate-400">Route stops</h3>
-          {trip.stops.map((s, i) => <button key={s.id} type="button" onClick={() => onSelectStop(i)} className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-2 text-left hover:bg-white/10">
-            <Photo src={s.heroImageUrl} alt="" fallback={<Globe size={22} />}><div className="h-16 w-16" /></Photo>
+          {trip.stops.map((s, i) => <button key={s.id} type="button" onClick={() => onSelectStop(i)} className="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-2 text-left transition hover:bg-white/10">
+            <div className="shrink-0 overflow-hidden rounded-xl"><Photo src={s.heroImageUrl} alt="" fallback={<Globe size={22} />}><div className="h-16 w-16" /></Photo></div>
             <span className="min-w-0"><span className="block font-semibold">{i + 1}. {s.city}</span><span className="block text-xs text-slate-400">{s.nights} nights · {s.transportFromPrevious.durationLabel} · {euro(s.transportFromPrevious.estimatedCostEur)}</span></span>
           </button>)}
           {trip.isRoundtrip && <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-sm text-amber-300">↺ Return to {trip.origin.name}{trip.returnTransport && <span className="block text-xs">{trip.returnTransport.durationLabel} · {euro(trip.returnTransport.estimatedCostEur)}</span>}</div>}

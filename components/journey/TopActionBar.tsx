@@ -1,6 +1,6 @@
 'use client';
 
-import { Heart, Image, RefreshCw, SlidersHorizontal, Bookmark } from 'lucide-react';
+import { Heart, Image as ImageIcon, RefreshCw, SlidersHorizontal, Bookmark } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { JourneyExplorerProps } from '@/types/trip';
 
@@ -23,7 +23,7 @@ export function TopActionBar({ trip, isRegenerating, isCurrentTripLiked, savedTr
           initial={{ opacity: 1, x: 0, y: 0 }} animate={{ opacity: 0, x: Math.cos(i * Math.PI / 3) * 25, y: Math.sin(i * Math.PI / 3) * 25 }} transition={{ duration: .55 }} />)}
       </button>
       <button type="button" onClick={onSaved} aria-label={`Saved trips, ${savedTrips.length}`} className="flex items-center gap-1 rounded-xl border border-white/10 bg-white/5 p-2.5 hover:bg-white/10"><Bookmark size={18} /><span className="text-xs">{savedTrips.length}</span></button>
-      <button type="button" onClick={onPostcard} aria-label="View postcard" className="rounded-xl border border-white/10 bg-white/5 p-2.5 hover:bg-white/10"><Image size={18} /></button>
+      <button type="button" onClick={onPostcard} aria-label="View postcard" className="rounded-xl border border-white/10 bg-white/5 p-2.5 hover:bg-white/10"><ImageIcon size={18} aria-hidden="true" /></button>
     </div>
   </header>;
 }

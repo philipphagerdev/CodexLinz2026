@@ -515,7 +515,11 @@ export function GlobeCanvas({
         ringsData={ringsData}
         ringLat={(d) => (d as GlobeRingDatum).lat}
         ringLng={(d) => (d as GlobeRingDatum).lng}
-        ringColor={(d: object) => (d as GlobeRingDatum).color}
+        ringColor={(d: object) => {
+          const base = (d as GlobeRingDatum).color;
+          return (t: number) =>
+            base.replace(/[\d.]+\)\s*$/, `${Math.max(0, 1 - t).toFixed(2)})`);
+        }}
         ringMaxRadius={(d) => (d as GlobeRingDatum).maxRadius}
         ringPropagationSpeed={(d) =>
           prefersReducedMotion ? 0.2 : (d as GlobeRingDatum).propagationSpeed

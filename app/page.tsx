@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { GlobeStage } from '@/components/globe/GlobeStage';
 import { OnboardingWizard } from '@/components/onboarding/OnboardingWizard';
 import { JourneyExplorer } from '@/components/journey/JourneyExplorer';
@@ -25,16 +25,11 @@ export default function HomePage() {
   const [excludeDestinations, setExcludeDestinations] = useState<string[]>([]);
   const [savedTrips, setSavedTrips] = useState<TripPlan[]>([]);
 
-  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
   useEffect(() => {
     const syncTimer = setTimeout(() => {
       setSavedTrips(loadSavedTrips());
     }, 0);
-    return () => {
-      clearTimeout(syncTimer);
-      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
-    };
+    return () => clearTimeout(syncTimer);
   }, []);
 
   const fetchPostcardAsync = useCallback(async (plan: TripPlan) => {
@@ -64,7 +59,6 @@ export default function HomePage() {
 
   const runTripGeneration = useCallback(
     async (request: TripRequest, regenerating = false) => {
-      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
       setLastRequest(request);
       setPreviewOrigin(request.origin);
       setIsPlayingRoute(false);
@@ -88,7 +82,14 @@ export default function HomePage() {
       }
 
       if (!nextTrip) {
-        const fallback = MOCK_TRIPS[0];
+        const excluded = new Set(
+          request.excludeDestinations.map((item) => item.toLowerCase().trim())
+        );
+        const fallback =
+          MOCK_TRIPS.find(
+            (candidate) =>
+              !candidate.stops.some((stop) => excluded.has(stop.city.toLowerCase()))
+          ) ?? MOCK_TRIPS[Math.floor(Math.random() * MOCK_TRIPS.length)];
         nextTrip = {
           ...fallback,
           id: `${fallback.id}-${Date.now()}`,
@@ -140,10 +141,31 @@ export default function HomePage() {
   );
 
   const handleRegenerate = useCallback(() => {
-    if (!lastRequest || isRegenerating) return;
+    if (isRegenerating) return;
+    const baseRequest: TripRequest | null =
+      lastRequest ??
+      (trip
+        ? {
+            origin: trip.origin,
+            budgetEur: trip.budget.maxBudgetEur,
+            durationDays: trip.durationDays,
+            isRoundtrip: trip.isRoundtrip,
+            preferences: {
+              terrain: 50,
+              energy: 50,
+              dining: 50,
+              discovery: 50,
+              pace: 50,
+            },
+            excludeDestinations,
+            randomSeed: String(Date.now()),
+          }
+        : null);
+    if (!baseRequest) return;
+
     void runTripGeneration(
       {
-        ...lastRequest,
+        ...baseRequest,
         excludeDestinations,
         randomSeed:
           typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -152,7 +174,7 @@ export default function HomePage() {
       },
       true
     );
-  }, [excludeDestinations, isRegenerating, lastRequest, runTripGeneration]);
+  }, [excludeDestinations, isRegenerating, lastRequest, runTripGeneration, trip]);
 
   const handleToggleLike = useCallback((targetTrip: TripPlan) => {
     setSavedTrips((current) => {
@@ -164,7 +186,6 @@ export default function HomePage() {
   }, []);
 
   const handleSelectSavedTrip = useCallback((saved: TripPlan) => {
-    if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
     setTrip(saved);
     setPreviewOrigin(saved.origin);
     setIsPlayingRoute(false);
@@ -177,26 +198,54 @@ export default function HomePage() {
   }, []);
 
   const handleEditPreferences = useCallback(() => {
-    if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
     setIsPlayingRoute(false);
     setPhase('onboarding');
   }, []);
 
+  const handleGlobeSelectStop = useCallback((idx: number) => {
+    setActiveStopIndex(idx);
+  }, []);
+
+  const handleRoutePlaybackEnd = useCallback(() => {
+    setIsPlayingRoute(false);
+  }, []);
+
+  const handleExplorerSelectStop = useCallback((idx: number) => {
+    setIsPlayingRoute(false);
+    setActiveStopIndex(idx);
+  }, []);
+
+  const handleTogglePlayRoute = useCallback(() => {
+    setIsPlayingRoute((prev) => {
+      const next = !prev;
+      return next;
+    });
+    setActiveStopIndex((currentIdx) => {
+      if (!isPlayingRoute && currentIdx < 0 && trip && trip.stops.length > 0) {
+        return 0;
+      }
+      return currentIdx;
+    });
+  }, [isPlayingRoute, trip]);
+
   const isCurrentTripLiked = Boolean(
     trip && savedTrips.some((saved) => saved.id === trip.id)
   );
+
+  const activeGlobeOrigin =
+    phase === 'onboarding' ? previewOrigin : (trip?.origin ?? previewOrigin);
 
   return (
     <main className="relative min-h-screen w-full overflow-hidden bg-[#050816] text-slate-100">
       {/* Layer 0: Full-screen interactive 3D Globe (Track 1) */}
       <GlobeStage
         phase={phase}
-        origin={trip?.origin ?? previewOrigin}
+        origin={activeGlobeOrigin}
         trip={trip}
         activeStopIndex={activeStopIndex}
         isPlayingRoute={isPlayingRoute}
-        onSelectStop={(idx) => setActiveStopIndex(idx)}
-        onRoutePlaybackEnd={() => setIsPlayingRoute(false)}
+        onSelectStop={handleGlobeSelectStop}
+        onRoutePlaybackEnd={handleRoutePlaybackEnd}
       />
 
       {/* Layer 20: Onboarding Vibe Deck Wizard (Track 2) */}
@@ -220,16 +269,8 @@ export default function HomePage() {
           isRegenerating={isRegenerating}
           savedTrips={savedTrips}
           isCurrentTripLiked={isCurrentTripLiked}
-          onSelectStop={(idx) => {
-            setIsPlayingRoute(false);
-            setActiveStopIndex(idx);
-          }}
-          onTogglePlayRoute={() => {
-            if (!isPlayingRoute && activeStopIndex < 0 && trip.stops.length > 0) {
-              setActiveStopIndex(0);
-            }
-            setIsPlayingRoute((prev) => !prev);
-          }}
+          onSelectStop={handleExplorerSelectStop}
+          onTogglePlayRoute={handleTogglePlayRoute}
           onRegenerate={handleRegenerate}
           onToggleLike={handleToggleLike}
           onSelectSavedTrip={handleSelectSavedTrip}

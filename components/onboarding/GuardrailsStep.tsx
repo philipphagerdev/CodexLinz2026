@@ -195,7 +195,7 @@ export function GuardrailsStep(props: Props) {
           <input
             id="duration"
             type="range"
-            min={3}
+            min={2}
             max={14}
             step={1}
             value={props.durationDays}
