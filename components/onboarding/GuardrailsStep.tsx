@@ -108,7 +108,7 @@ export function GuardrailsStep(props: Props) {
       </div>
 
       {/* Location Sharp Elevated Card */}
-      <div className="rounded-3xl border-2 border-white/85 bg-white/82 p-4 shadow-[0_12px_32px_rgba(5,10,31,0.1)] backdrop-blur-md">
+      <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
         <div className="flex items-center justify-between gap-2">
           <label
             className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#050A1F]"
@@ -193,7 +193,7 @@ export function GuardrailsStep(props: Props) {
       {/* Budget & Duration Sharp Cards */}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {/* Budget Card */}
-        <div className="rounded-3xl border-2 border-white/85 bg-white/82 p-4 shadow-[0_12px_32px_rgba(5,10,31,0.1)] backdrop-blur-md">
+        <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="budget"
@@ -272,7 +272,7 @@ export function GuardrailsStep(props: Props) {
         </div>
 
         {/* Duration Card */}
-        <div className="rounded-3xl border-2 border-white/85 bg-white/82 p-4 shadow-[0_12px_32px_rgba(5,10,31,0.1)] backdrop-blur-md">
+        <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="duration"
@@ -358,7 +358,7 @@ export function GuardrailsStep(props: Props) {
       </div>
 
       {/* Sliding Sharp Roundtrip vs One-Way Switch */}
-      <div className="mt-4 rounded-3xl border-2 border-white/85 bg-white/82 p-2.5 shadow-[0_12px_32px_rgba(5,10,31,0.1)] backdrop-blur-md">
+      <div className="mt-4 rounded-3xl border-2 border-slate-200/90 bg-white p-2.5 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
         <div className="relative grid grid-cols-2 gap-1.5 rounded-full bg-slate-100 p-1">
           {[true, false].map((roundtrip) => {
             const active = props.isRoundtrip === roundtrip;
