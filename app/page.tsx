@@ -229,7 +229,12 @@ export default function HomePage() {
             setIsPlayingRoute(false);
             setActiveStopIndex(idx);
           }}
-          onTogglePlayRoute={() => setIsPlayingRoute((prev) => !prev)}
+          onTogglePlayRoute={() => {
+            if (!isPlayingRoute && activeStopIndex < 0 && trip.stops.length > 0) {
+              setActiveStopIndex(0);
+            }
+            setIsPlayingRoute((prev) => !prev);
+          }}
           onRegenerate={handleRegenerate}
           onToggleLike={handleToggleLike}
           onSelectSavedTrip={handleSelectSavedTrip}

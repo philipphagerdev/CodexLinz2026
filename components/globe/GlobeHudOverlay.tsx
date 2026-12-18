@@ -181,7 +181,7 @@ export function GlobeHudOverlay({
         )}
       </AnimatePresence>
 
-      {/* Bottom-left Globe Controls & Telemetry HUD (safe from Track 3's right drawer & bottom-center timeline) */}
+      {/* Bottom-left Globe Controls & Telemetry HUD (clears Track 3's bottom timeline bar in exploring mode) */}
       <AnimatePresence>
         {phase !== 'spinning' && (
           <motion.div
@@ -190,7 +190,9 @@ export function GlobeHudOverlay({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.3 }}
-            className="pointer-events-auto fixed bottom-4 left-4 hidden flex-col gap-2 sm:flex"
+            className={`pointer-events-auto fixed left-4 hidden flex-col gap-2 sm:flex ${
+              phase === 'exploring' ? 'bottom-24' : 'bottom-4'
+            }`}
           >
             {/* Coordinate & Route Legend Chip (exploring mode) */}
             {phase === 'exploring' && trip && (

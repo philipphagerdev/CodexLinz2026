@@ -41,8 +41,6 @@ interface GlobeCanvasProps {
   onRoutePlaybackEnd?: () => void;
 }
 
-const ROUTE_PLAYBACK_STEP_MS = 3800;
-
 export function GlobeCanvas({
   controlsRef,
   phase,
@@ -251,32 +249,7 @@ export function GlobeCanvas({
       prefersReducedMotion,
     ]);
 
-    // Cinema Tour Mode ("Play Route"): auto-flies stop by stop then zooms back out
-    useEffect(() => {
-      if (phase !== 'exploring' || !isPlayingRoute || !trip || trip.stops.length === 0) {
-        return;
-      }
-
-      let currentStep = activeStopIndex >= 0 ? activeStopIndex : 0;
-      if (activeStopIndex < 0) {
-        onSelectStopRef.current(0);
-      }
-
-      const interval = setInterval(() => {
-        currentStep += 1;
-        if (currentStep < trip.stops.length) {
-          onSelectStopRef.current(currentStep);
-        } else {
-          clearInterval(interval);
-          onSelectStopRef.current(-1);
-          onRoutePlaybackEndRef.current?.();
-        }
-      }, ROUTE_PLAYBACK_STEP_MS);
-
-      return () => clearInterval(interval);
-      // Intentionally triggered when playback toggles or trip changes, not on every stop index tick
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [phase, isPlayingRoute, trip?.id]);
+      // Playback stepping is driven by JourneyExplorer; GlobeCanvas reacts smoothly to every activeStopIndex change.
 
     // Layer 1: Arcs data
     const arcsData = useMemo<GlobeArcDatum[]>(() => {
