@@ -147,32 +147,130 @@ export function OnboardingWizard({
 
   const originShort = origin.name.split(',')[0] ?? origin.name;
 
+  const isFirstSlide = step === 0;
+
   return (
     <>
-      {/* Full-bleed papercraft diorama backdrop for Step 1 only */}
-      <AnimatePresence>
-        {step === 0 && (
-          <motion.div
-            key="step-1-backdrop"
+      {isFirstSlide ? (
+        /* Step 1: Full-screen integrated landing slide — diorama IS the slide canvas, no outer card box */
+        <div className="pointer-events-auto fixed inset-0 z-20 flex min-h-screen w-full items-center justify-center overflow-y-auto px-4 py-6 sm:px-8">
+          {/* Full-bleed papercraft diorama canvas */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/onboarding-bg.jpg"
+            alt=""
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 1.03 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.02 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/onboarding-bg.jpg"
-              alt=""
-              className="h-full w-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(255,255,255,0.12),rgba(5,10,31,0.18)_100%)]" />
-          </motion.div>
-        )}
-      </AnimatePresence>
+            className="pointer-events-none fixed inset-0 h-full w-full object-cover object-center"
+          />
+          {/* Soft center luminous wash so typography stays razor-sharp while edges show full diorama depth */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_62%_78%_at_50%_52%,rgba(255,255,255,0.72)_0%,rgba(255,255,255,0.34)_62%,rgba(255,255,255,0.04)_100%)]"
+          />
 
-      <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[680px]">
+          <div className="relative z-10 mx-auto w-full max-w-[660px] text-[#050A1F]">
+            {/* Interactive Live Boarding-Pass Header */}
+            <header className="mb-5">
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0057FF]/20 bg-[#050A1F] px-3.5 py-1.5 text-xs font-extrabold tracking-wider text-white shadow-md">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/globe/atlasspin-emblem.png"
+                    alt=""
+                    width={18}
+                    height={18}
+                    className="h-4.5 w-4.5 object-contain"
+                  />
+                  <span>ATLASSPIN</span>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 text-[#0044CC] shadow-xs backdrop-blur-md">
+                    <Compass className="h-3 w-3 text-[#0057FF]" />
+                    {originShort}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 tabular-nums text-[#0044CC] shadow-xs backdrop-blur-md">
+                    <Coins className="h-3 w-3 text-[#0057FF]" />€
+                    {budgetEur.toLocaleString('en-IE')}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/85 px-2.5 py-1 tabular-nums text-[#0044CC] shadow-xs backdrop-blur-md">
+                    <Calendar className="h-3 w-3 text-[#0057FF]" />
+                    {durationDays}d
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#E0FAF1]/95 px-2.5 py-1 text-[#007A52] shadow-xs backdrop-blur-md">
+                    {isRoundtrip ? (
+                      <Repeat2 className="h-3 w-3 text-[#00A870]" />
+                    ) : (
+                      <ArrowRight className="h-3 w-3 text-[#00A870]" />
+                    )}
+                    {isRoundtrip ? 'Roundtrip' : 'One-Way'}
+                  </span>
+                </div>
+              </div>
+
+              <nav
+                aria-label="Onboarding steps"
+                className="mt-4 grid grid-cols-6 gap-2"
+              >
+                {STEP_LABELS.map((label, index) => {
+                  const active = index === step;
+                  const completed = index < step;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => goToStep(index)}
+                      className="group flex flex-col items-center gap-1.5 text-center focus:outline-none"
+                    >
+                      <span
+                        className={`h-2 w-full rounded-full transition-all duration-300 ${
+                          active
+                            ? 'bg-[#00B87C] shadow-[0_0_14px_rgba(0,184,124,0.65)]'
+                            : completed
+                              ? 'bg-[#0057FF]'
+                              : 'bg-white/75 shadow-inner group-hover:bg-[#0057FF]/40'
+                        }`}
+                      />
+                      <span
+                        className={`hidden text-[10px] font-extrabold uppercase tracking-wider transition sm:block ${
+                          active
+                            ? 'text-[#007A52]'
+                            : completed
+                              ? 'text-[#0057FF]'
+                              : 'text-slate-600 group-hover:text-[#050A1F]'
+                        }`}
+                      >
+                        {label}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </header>
+
+            <motion.div
+              key="step-0"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <GuardrailsStep
+                origin={origin}
+                budgetEur={budgetEur}
+                durationDays={durationDays}
+                isRoundtrip={isRoundtrip}
+                isSubmitting={isSubmitting}
+                onOriginChange={updateOrigin}
+                onBudgetChange={setBudgetEur}
+                onDurationChange={setDurationDays}
+                onRoundtripChange={setIsRoundtrip}
+                onNext={() => goToStep(1)}
+              />
+            </motion.div>
+          </div>
+        </div>
+      ) : (
+        <div className="pointer-events-auto relative z-10 mx-auto w-full max-w-[680px]">
       {/* High-contrast 3D stacked boarding-card depth layers (Royal Blue #0057FF + Electric Emerald #00B87C) */}
       <div
         aria-hidden="true"
@@ -319,6 +417,7 @@ export function OnboardingWizard({
         </AnimatePresence>
       </div>
       </div>
+      )}
     </>
   );
 }
