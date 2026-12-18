@@ -108,7 +108,7 @@ export function GlobeHudOverlay({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3 }}
-            className="pointer-events-none fixed left-5 top-5 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2 shadow-lg backdrop-blur-xl sm:flex"
+            className="pointer-events-none fixed left-5 top-5 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2 shadow-lg backdrop-blur-xl xl:flex"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

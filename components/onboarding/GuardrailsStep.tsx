@@ -1,6 +1,16 @@
 'use client';
 
-import { ArrowRight, MapPin, Repeat2, Search } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  ArrowRight,
+  Dices,
+  MapPin,
+  Minus,
+  Plane,
+  Plus,
+  Repeat2,
+  Search,
+} from 'lucide-react';
 import { useMemo, useState } from 'react';
 import type { StartLocation } from '@/types/trip';
 import { CITIES, QUICK_PICK_NAMES } from './cities';
@@ -18,14 +28,21 @@ type Props = {
   onNext: () => void;
 };
 
-const tierFor = (budget: number) =>
-  budget < 900
-    ? 'Backpacker'
-    : budget < 1900
-      ? 'Smart Explorer'
-      : budget < 3400
-        ? 'Boutique Comfort'
-        : 'Luxury Escape';
+const CITY_FLAGS: Record<string, string> = {
+  Linz: '🇦🇹',
+  Vienna: '🇦🇹',
+  Munich: '🇩🇪',
+  Zurich: '🇨🇭',
+  London: '🇬🇧',
+  'New York': '🇺🇸',
+};
+
+function tierInfo(budget: number): { label: string; emoji: string } {
+  if (budget < 900) return { label: 'Backpacker', emoji: '🎒' };
+  if (budget < 1900) return { label: 'Smart Explorer', emoji: '🧭' };
+  if (budget < 3400) return { label: 'Boutique Comfort', emoji: '✨' };
+  return { label: 'Luxury Escape', emoji: '👑' };
+}
 
 export function GuardrailsStep(props: Props) {
   const [query, setQuery] = useState(props.origin.name);
@@ -33,13 +50,19 @@ export function GuardrailsStep(props: Props) {
     () =>
       CITIES.filter((city) =>
         city.name.toLowerCase().includes(query.trim().toLowerCase())
-      ).slice(0, 7),
+      ).slice(0, 6),
     [query]
   );
 
   const chooseCity = (city: StartLocation) => {
     setQuery(city.name);
     props.onOriginChange(city);
+  };
+
+  const rollRandomCity = () => {
+    const others = CITIES.filter((c) => c.name !== props.origin.name);
+    const pick = others[Math.floor(Math.random() * others.length)] ?? CITIES[0];
+    chooseCity(pick);
   };
 
   const handleLocationInput = (value: string) => {
@@ -63,108 +86,172 @@ export function GuardrailsStep(props: Props) {
     }
   };
 
+  const budgetPct = ((props.budgetEur - 300) / (5000 - 300)) * 100;
+  const durationPct = ((props.durationDays - 2) / (14 - 2)) * 100;
+  const estStops = props.durationDays < 5 ? 2 : props.durationDays < 9 ? 3 : 4;
+  const tier = tierInfo(props.budgetEur);
+  const originCity = props.origin.name.split(',')[0] ?? props.origin.name;
+
   return (
     <div>
-      <div className="mb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">
-          01 · Trip Guardrails
-        </p>
-        <h1 className="mt-1.5 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-          Where should your story begin?
+      {/* Title Row */}
+      <div className="mb-5">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EB] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E65522]">
+          <span>01 · Departure & Guardrails</span>
+        </div>
+        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl">
+          Where should your adventure take off?
         </h1>
-        <p className="mt-1.5 text-sm text-slate-300">
-          Set your essentials — we’ll spin the globe and craft a surprise route around them.
+        <p className="mt-1 text-sm text-slate-600">
+          Pick your home base — watch the live 3D globe lock onto your coordinates.
         </p>
       </div>
 
-      <label
-        className="flex items-center gap-1.5 text-sm font-medium text-slate-200"
-        htmlFor="origin-search"
-      >
-        <MapPin className="h-4 w-4 text-sky-300" />
-        Starting location
-      </label>
-      <div className="relative mt-2">
-        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input
-          id="origin-search"
-          value={query}
-          onChange={(event) => handleLocationInput(event.target.value)}
-          list="atlas-cities"
-          placeholder="Search or type any city"
-          autoComplete="off"
-          className="w-full rounded-full border border-white/15 bg-white/[0.06] py-3 pl-11 pr-5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-sky-300/60 focus:ring-2 focus:ring-sky-300/20"
-        />
-        <datalist id="atlas-cities">
-          {CITIES.map((city) => (
-            <option key={city.name} value={city.name} />
-          ))}
-        </datalist>
-      </div>
+      {/* Location Elevated Card */}
+      <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+        <div className="flex items-center justify-between gap-2">
+          <label
+            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+            htmlFor="origin-search"
+          >
+            <MapPin className="h-3.5 w-3.5 text-[#FF6B35]" />
+            Starting City
+          </label>
+          <button
+            type="button"
+            onClick={rollRandomCity}
+            className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-[#0284C7] transition hover:bg-sky-100 active:scale-95"
+          >
+            <Dices className="h-3.5 w-3.5 text-[#FF6B35]" />
+            Spin Random Start
+          </button>
+        </div>
 
-      <div className="mt-3 flex flex-wrap gap-2">
-        {QUICK_PICK_NAMES.map((name) => {
-          const city = CITIES.find((item) => item.name.startsWith(name));
-          if (!city) return null;
-          const selected = props.origin.name === city.name;
-          return (
-            <button
-              key={city.name}
-              type="button"
-              onClick={() => chooseCity(city)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                selected
-                  ? 'border-sky-300/70 bg-sky-400/20 text-sky-100 shadow-[0_0_14px_rgba(56,189,248,0.28)]'
-                  : 'border-white/12 bg-white/[0.05] text-slate-300 hover:border-white/25 hover:bg-white/10'
-              }`}
-            >
-              {name}
-            </button>
-          );
-        })}
-      </div>
+        <div className="relative mt-2.5">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0284C7]" />
+          <input
+            id="origin-search"
+            value={query}
+            onChange={(event) => handleLocationInput(event.target.value)}
+            list="atlas-cities"
+            placeholder="Search or type any city (e.g. Linz, Vienna, Tokyo)..."
+            autoComplete="off"
+            className="w-full rounded-full border-2 border-sky-100 bg-[#F4FAFF] py-2.5 pl-11 pr-5 text-sm font-semibold text-[#0B132B] outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#0EA5E9] focus:bg-white focus:ring-4 focus:ring-sky-200/50"
+          />
+          <datalist id="atlas-cities">
+            {CITIES.map((city) => (
+              <option key={city.name} value={city.name} />
+            ))}
+          </datalist>
+        </div>
 
-      {query.trim() &&
-        filteredCities.length > 0 &&
-        !CITIES.some((city) => city.name.toLowerCase() === query.trim().toLowerCase()) && (
-          <div className="mt-2.5 flex flex-wrap gap-2">
-            {filteredCities.slice(0, 4).map((city) => (
-              <button
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {QUICK_PICK_NAMES.map((name) => {
+            const city = CITIES.find((item) => item.name.startsWith(name));
+            if (!city) return null;
+            const selected = props.origin.name === city.name;
+            return (
+              <motion.button
                 key={city.name}
                 type="button"
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => chooseCity(city)}
-                className="rounded-full border border-sky-300/25 bg-sky-400/10 px-3 py-1 text-xs text-sky-200 transition hover:bg-sky-400/20"
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                  selected
+                    ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-[0_4px_14px_rgba(14,165,233,0.4)]'
+                    : 'border-sky-200 bg-sky-50/70 text-[#0B132B] hover:border-[#0EA5E9] hover:bg-sky-100'
+                }`}
               >
-                {city.name}
-              </button>
-            ))}
-          </div>
-        )}
+                <span aria-hidden="true">{CITY_FLAGS[name] ?? '🌍'}</span>
+                <span>{name}</span>
+              </motion.button>
+            );
+          })}
+        </div>
 
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+        {query.trim() &&
+          filteredCities.length > 0 &&
+          !CITIES.some(
+            (city) => city.name.toLowerCase() === query.trim().toLowerCase()
+          ) && (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {filteredCities.slice(0, 4).map((city) => (
+                <button
+                  key={city.name}
+                  type="button"
+                  onClick={() => chooseCity(city)}
+                  className="rounded-full border border-sky-300 bg-white px-3 py-1 text-xs font-semibold text-[#0284C7] shadow-xs transition hover:bg-sky-50"
+                >
+                  {city.name}
+                </button>
+              ))}
+            </div>
+          )}
+      </div>
+
+      {/* Budget & Duration Interactive Cards */}
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {/* Budget Card */}
+        <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="budget" className="text-sm font-medium text-slate-200">
-              Your budget
+            <label
+              htmlFor="budget"
+              className="text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+            >
+              Max Budget
             </label>
-            <span className="rounded-full border border-sky-300/30 bg-sky-400/15 px-2.5 py-0.5 text-[11px] font-medium text-sky-200">
-              {tierFor(props.budgetEur)}
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1EB] px-2.5 py-0.5 text-[11px] font-bold text-[#E65522]">
+              <span>{tier.emoji}</span>
+              <span>{tier.label}</span>
             </span>
           </div>
-          <div className="mt-2 text-3xl font-bold tabular-nums text-white">
-            €{props.budgetEur.toLocaleString('en-IE')}
+
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <div className="text-3xl font-extrabold tabular-nums text-[#0B132B]">
+              €{props.budgetEur.toLocaleString('en-IE')}
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="Decrease budget by 100 euros"
+                onClick={() => props.onBudgetChange(Math.max(300, props.budgetEur - 100))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Increase budget by 100 euros"
+                onClick={() => props.onBudgetChange(Math.min(5000, props.budgetEur + 100))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-          <input
-            id="budget"
-            type="range"
-            min={300}
-            max={5000}
-            step={100}
-            value={props.budgetEur}
-            onChange={(event) => props.onBudgetChange(Number(event.target.value))}
-            className="atlas-range mt-3 w-full"
-          />
-          <div className="mt-3 flex flex-wrap gap-1.5">
+
+          {/* Bright filled progress track + range input */}
+          <div className="relative mt-3 flex items-center">
+            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#FF6B35] transition-all duration-150"
+                style={{ width: `${budgetPct}%` }}
+              />
+            </div>
+            <input
+              id="budget"
+              type="range"
+              min={300}
+              max={5000}
+              step={100}
+              value={props.budgetEur}
+              onChange={(event) => props.onBudgetChange(Number(event.target.value))}
+              className="atlas-range absolute inset-0 w-full"
+            />
+          </div>
+
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {[600, 1500, 3000].map((value) => {
               const active = props.budgetEur === value;
               return (
@@ -172,10 +259,10 @@ export function GuardrailsStep(props: Props) {
                   key={value}
                   type="button"
                   onClick={() => props.onBudgetChange(value)}
-                  className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+                  className={`rounded-full border px-3 py-1 text-xs font-bold transition active:scale-95 ${
                     active
-                      ? 'border-sky-300/60 bg-sky-400/20 text-sky-100'
-                      : 'border-white/12 bg-white/[0.04] text-slate-300 hover:bg-white/10'
+                      ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-sm'
+                      : 'border-sky-200 bg-sky-50/70 text-[#0369A1] hover:bg-sky-100'
                   }`}
                 >
                   €{value.toLocaleString('en-IE')}
@@ -185,34 +272,72 @@ export function GuardrailsStep(props: Props) {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
-          <div className="flex items-center justify-between">
-            <label htmlFor="duration" className="text-sm font-medium text-slate-200">
-              Trip duration
+        {/* Duration Card */}
+        <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+          <div className="flex items-center justify-between gap-2">
+            <label
+              htmlFor="duration"
+              className="text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+            >
+              Duration
             </label>
-            <span className="text-xs text-slate-400">2–14 days</span>
+            <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-[#0284C7]">
+              {estStops} stops planned
+            </span>
           </div>
-          <div className="mt-2 text-3xl font-bold tabular-nums text-white">
-            {props.durationDays}
-            <span className="ml-1.5 text-base font-normal text-slate-400">days</span>
+
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <div className="text-3xl font-extrabold tabular-nums text-[#0B132B]">
+              {props.durationDays}
+              <span className="ml-1.5 text-sm font-semibold text-slate-500">days</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label="Decrease duration by 1 day"
+                onClick={() => props.onDurationChange(Math.max(2, props.durationDays - 1))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+              >
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Increase duration by 1 day"
+                onClick={() => props.onDurationChange(Math.min(14, props.durationDays + 1))}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+              >
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-          <input
-            id="duration"
-            type="range"
-            min={2}
-            max={14}
-            step={1}
-            value={props.durationDays}
-            onChange={(event) => props.onDurationChange(Number(event.target.value))}
-            className="atlas-range mt-3 w-full"
-          />
-          <div className="mt-3 flex flex-wrap gap-1.5">
+
+          {/* Bright filled progress track + range input */}
+          <div className="relative mt-3 flex items-center">
+            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#FF6B35] transition-all duration-150"
+                style={{ width: `${durationPct}%` }}
+              />
+            </div>
+            <input
+              id="duration"
+              type="range"
+              min={2}
+              max={14}
+              step={1}
+              value={props.durationDays}
+              onChange={(event) => props.onDurationChange(Number(event.target.value))}
+              className="atlas-range absolute inset-0 w-full"
+            />
+          </div>
+
+          <div className="mt-3.5 flex flex-wrap gap-1.5">
             {[
-              { d: 3, n: 'Weekend' },
-              { d: 5, n: 'Getaway' },
-              { d: 7, n: 'Classic' },
-              { d: 10, n: 'Epic' },
-              { d: 14, n: 'Grand' },
+              { d: 3, n: '3d' },
+              { d: 5, n: '5d' },
+              { d: 7, n: '7d' },
+              { d: 10, n: '10d' },
+              { d: 14, n: '14d' },
             ].map(({ d, n }) => {
               const active = props.durationDays === d;
               return (
@@ -220,13 +345,13 @@ export function GuardrailsStep(props: Props) {
                   key={d}
                   type="button"
                   onClick={() => props.onDurationChange(d)}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
+                  className={`rounded-full border px-2.5 py-1 text-xs font-bold transition active:scale-95 ${
                     active
-                      ? 'border-sky-300/60 bg-sky-400/20 text-sky-100'
-                      : 'border-white/12 bg-white/[0.04] text-slate-400 hover:bg-white/10 hover:text-slate-200'
+                      ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-sm'
+                      : 'border-sky-200 bg-sky-50/70 text-[#0369A1] hover:bg-sky-100'
                   }`}
                 >
-                  {n} {d}d
+                  {n}
                 </button>
               );
             })}
@@ -234,8 +359,9 @@ export function GuardrailsStep(props: Props) {
         </div>
       </div>
 
-      <div className="mt-5 rounded-3xl border border-white/10 bg-white/[0.035] p-2">
-        <div className="grid grid-cols-2 gap-1.5">
+      {/* Sliding Tactile Roundtrip vs One-Way Switch with Live Mini Route Graphic */}
+      <div className="mt-4 rounded-3xl border border-sky-200/90 bg-white p-2.5 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+        <div className="relative grid grid-cols-2 gap-1.5 rounded-full bg-sky-50 p-1">
           {[true, false].map((roundtrip) => {
             const active = props.isRoundtrip === roundtrip;
             return (
@@ -243,39 +369,71 @@ export function GuardrailsStep(props: Props) {
                 key={String(roundtrip)}
                 type="button"
                 onClick={() => props.onRoundtripChange(roundtrip)}
-                className={`flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition ${
-                  active
-                    ? roundtrip
-                      ? 'border border-amber-300/40 bg-amber-400/15 text-amber-100 shadow-inner'
-                      : 'border border-sky-300/40 bg-sky-400/15 text-sky-100 shadow-inner'
-                    : 'border border-transparent text-slate-400 hover:bg-white/5 hover:text-white'
+                className={`relative z-10 flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
+                  active ? 'text-white' : 'text-[#0369A1] hover:text-[#0B132B]'
                 }`}
               >
-                {roundtrip ? (
-                  <Repeat2 className="h-4 w-4 text-amber-300" />
-                ) : (
-                  <ArrowRight className="h-4 w-4 text-sky-300" />
+                {active && (
+                  <motion.span
+                    layoutId="roundtrip-pill-bg"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className={`absolute inset-0 -z-10 rounded-full shadow-md ${
+                      roundtrip
+                        ? 'bg-gradient-to-r from-[#FF6B35] to-[#FF8A4C]'
+                        : 'bg-gradient-to-r from-[#0EA5E9] to-[#0284C7]'
+                    }`}
+                  />
                 )}
-                {roundtrip ? 'Roundtrip' : 'One-Way'}
+                {roundtrip ? (
+                  <Repeat2 className="h-4 w-4" />
+                ) : (
+                  <ArrowRight className="h-4 w-4" />
+                )}
+                <span>{roundtrip ? 'Roundtrip Loop' : 'One-Way Escape'}</span>
               </button>
             );
           })}
         </div>
-        <p className="pb-1 pt-2 text-center text-xs text-slate-400">
-          {props.isRoundtrip
-            ? `Loop back home to ${props.origin.name.split(',')[0]}`
-            : 'End your journey in a brand-new destination'}
-        </p>
+
+        {/* Live Mini Route Visualization */}
+        <div className="mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
+          <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[#0369A1]">
+            {originCity}
+          </span>
+          <Plane className="h-3.5 w-3.5 text-[#0EA5E9]" />
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
+            {estStops} Mystery Stops
+          </span>
+          {props.isRoundtrip ? (
+            <>
+              <Repeat2 className="h-3.5 w-3.5 text-[#FF6B35]" />
+              <span className="rounded-full bg-[#FFF1EB] px-2.5 py-0.5 text-[#D94E1F]">
+                Back to {originCity}
+              </span>
+            </>
+          ) : (
+            <>
+              <ArrowRight className="h-3.5 w-3.5 text-[#0EA5E9]" />
+              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[#0369A1]">
+                New Horizon ✨
+              </span>
+            </>
+          )}
+        </div>
       </div>
 
-      <button
+      {/* Tactile 3D Primary CTA */}
+      <motion.button
         type="button"
+        whileHover={{ y: -1 }}
+        whileTap={{ y: 2 }}
         disabled={props.isSubmitting}
         onClick={props.onNext}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-400 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_8px_30px_rgba(56,189,248,0.35)] transition hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#FF8547] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_6px_0_#C84616,0_14px_30px_rgba(255,107,53,0.38)] transition hover:brightness-105 active:shadow-[0_2px_0_#C84616] disabled:cursor-not-allowed disabled:opacity-50"
       >
-        Personalize My Vibe <ArrowRight className="h-4 w-4" />
-      </button>
+        <span>Pick My Travel Vibe</span>
+        <ArrowRight className="h-4 w-4" />
+      </motion.button>
     </div>
   );
 }
