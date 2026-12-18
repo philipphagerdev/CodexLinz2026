@@ -12,7 +12,7 @@ export function BudgetBar({ budget }: { budget: BudgetBreakdown }) {
   const buffer = budget.maxBudgetEur - budget.totalEur;
   const scale = Math.max(1, budget.maxBudgetEur, parts.reduce((sum, p) => sum + Math.max(0, p.value), 0));
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/5 p-4" aria-label="Budget breakdown">
+    <section className="rounded-3xl border border-white/12 bg-white/[0.04] p-4" aria-label="Budget breakdown">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div><p className="text-[10px] font-semibold uppercase tracking-[.2em] text-slate-400">Trip budget</p>
           <p className="mt-1 text-lg font-semibold text-white">{euro(budget.totalEur)} <span className="text-sm font-normal text-slate-400">/ {euro(budget.maxBudgetEur)}</span></p></div>

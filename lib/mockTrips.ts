@@ -498,8 +498,7 @@ export const MOCK_TRIPS: TripPlan[] = [
     },
     postcardPrompt:
       'Cinematic travel poster of glowing Dolomite limestone spires and emerald Lake Bled at dusk, deep navy and warm gold tones, atmospheric luxury travel art, no text',
-    postcardImageUrl:
-      'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+    postcardImageUrl: '/images/vibes/mountains.jpg',
     generatedAt: new Date().toISOString(),
     source: 'fallback',
   },

@@ -228,6 +228,41 @@ export default function HomePage() {
     });
   }, [isPlayingRoute, trip]);
 
+  // Stage-ready keyboard navigation while exploring the 3D globe (ArrowLeft / ArrowRight / Space)
+  useEffect(() => {
+    if (phase !== 'exploring' || !trip) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'BUTTON' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setIsPlayingRoute(false);
+        setActiveStopIndex((prev) =>
+          prev < trip.stops.length - 1 ? prev + 1 : -1
+        );
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setIsPlayingRoute(false);
+        setActiveStopIndex((prev) =>
+          prev > -1 ? prev - 1 : trip.stops.length - 1
+        );
+      } else if (event.key === ' ') {
+        event.preventDefault();
+        handleTogglePlayRoute();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [phase, trip, handleTogglePlayRoute]);
+
   const isCurrentTripLiked = Boolean(
     trip && savedTrips.some((saved) => saved.id === trip.id)
   );
