@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
-import { Calendar, Coins, Compass, Repeat2, ArrowRight } from 'lucide-react';
+import { ArrowRight, Calendar, Coins, Compass, Repeat2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_ORIGIN } from '@/lib/mockTrips';
 import type {
@@ -149,28 +149,28 @@ export function OnboardingWizard({
 
   return (
     <div className="pointer-events-auto relative mx-auto w-full max-w-[680px]">
-      {/* Physical 3D stacked boarding-card depth layers behind the main card */}
+      {/* High-contrast 3D stacked boarding-card depth layers (Royal Blue #0057FF + Electric Emerald #00B87C) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-3 -bottom-3 top-5 -rotate-1 rounded-[34px] border border-sky-300/40 bg-gradient-to-br from-[#0EA5E9]/35 via-white/25 to-[#FF6B35]/30 blur-[1px]"
+        className="pointer-events-none absolute -inset-x-3 -bottom-3.5 top-5 -rotate-[1.1deg] rounded-[34px] bg-gradient-to-br from-[#0057FF]/80 via-[#0057FF]/35 to-[#00B87C]/80 shadow-[0_24px_70px_rgba(0,87,255,0.45)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-1.5 -bottom-1.5 top-2.5 rotate-[0.6deg] rounded-[34px] border border-white/60 bg-white/45 shadow-xl backdrop-blur-md"
+        className="pointer-events-none absolute -inset-x-1.5 -bottom-1.5 top-2.5 rotate-[0.6deg] rounded-[34px] border border-white/80 bg-white/80 shadow-xl backdrop-blur-md"
       />
 
-      {/* Main Sunlit Pearl-Glass Onboarding Card (Primary 1: Azure #0EA5E9, Primary 2: Crisp Pearl White, Complement: Sunset Coral #FF6B35) */}
-      <div className="relative overflow-hidden rounded-[32px] border-2 border-white bg-[#F8FCFF]/94 p-5 text-[#0B132B] shadow-[0_32px_90px_rgba(2,12,27,0.6),0_0_0_1px_rgba(14,165,233,0.18)] backdrop-blur-2xl sm:p-7">
-        {/* Bright sunlit top specular accent ribbon */}
+      {/* Main Razor-Sharp Pure White Onboarding Card (Primary 1: #0057FF Royal Blue, Primary 2: #FFFFFF Crisp White, Complement: #00B87C Electric Emerald) */}
+      <div className="relative overflow-hidden rounded-[32px] border-2 border-white bg-white/97 p-5 text-[#050A1F] shadow-[0_32px_90px_rgba(2,10,30,0.65),0_0_0_1px_rgba(0,87,255,0.2)] backdrop-blur-2xl sm:p-7">
+        {/* Sharp dual-power top accent bar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#0EA5E9] via-[#38BDF8] to-[#FF6B35]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-2 bg-gradient-to-r from-[#0057FF] via-[#007BFF] to-[#00B87C]"
         />
 
         {/* Interactive Live Boarding-Pass Header */}
-        <header className="mb-5">
+        <header className="mb-5 pt-1">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#0369A1] shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0057FF]/20 bg-[#050A1F] px-3.5 py-1.5 text-xs font-extrabold tracking-wider text-white shadow-md">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/globe/atlasspin-emblem.png"
@@ -182,24 +182,25 @@ export function OnboardingWizard({
               <span>ATLASSPIN</span>
             </div>
 
-            {/* Live updating boarding-pass chips */}
-            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-              <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-[#0369A1]">
-                <Compass className="h-3 w-3" />
+            {/* Crisp high-contrast live summary chips */}
+            <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F0FF] px-2.5 py-1 text-[#0044CC]">
+                <Compass className="h-3 w-3 text-[#0057FF]" />
                 {originShort}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 tabular-nums text-[#0369A1]">
-                <Coins className="h-3 w-3" />€{budgetEur.toLocaleString('en-IE')}
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F0FF] px-2.5 py-1 tabular-nums text-[#0044CC]">
+                <Coins className="h-3 w-3 text-[#0057FF]" />€
+                {budgetEur.toLocaleString('en-IE')}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 tabular-nums text-[#0369A1]">
-                <Calendar className="h-3 w-3" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F0FF] px-2.5 py-1 tabular-nums text-[#0044CC]">
+                <Calendar className="h-3 w-3 text-[#0057FF]" />
                 {durationDays}d
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1EB] px-2.5 py-1 text-[#D94E1F]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E0FAF1] px-2.5 py-1 text-[#007A52]">
                 {isRoundtrip ? (
-                  <Repeat2 className="h-3 w-3" />
+                  <Repeat2 className="h-3 w-3 text-[#00A870]" />
                 ) : (
-                  <ArrowRight className="h-3 w-3" />
+                  <ArrowRight className="h-3 w-3 text-[#00A870]" />
                 )}
                 {isRoundtrip ? 'Roundtrip' : 'One-Way'}
               </span>
@@ -209,7 +210,7 @@ export function OnboardingWizard({
           {/* Clickable Interactive Step Pills */}
           <nav
             aria-label="Onboarding steps"
-            className="mt-4 grid grid-cols-6 gap-1.5"
+            className="mt-4 grid grid-cols-6 gap-2"
           >
             {STEP_LABELS.map((label, index) => {
               const active = index === step;
@@ -224,19 +225,19 @@ export function OnboardingWizard({
                   <span
                     className={`h-2 w-full rounded-full transition-all duration-300 ${
                       active
-                        ? 'bg-[#FF6B35] shadow-[0_0_12px_rgba(255,107,53,0.55)]'
+                        ? 'bg-[#00B87C] shadow-[0_0_14px_rgba(0,184,124,0.65)]'
                         : completed
-                          ? 'bg-[#0EA5E9]'
-                          : 'bg-sky-200/80 group-hover:bg-sky-300'
+                          ? 'bg-[#0057FF]'
+                          : 'bg-slate-200 group-hover:bg-[#0057FF]/40'
                     }`}
                   />
                   <span
-                    className={`hidden text-[10px] font-bold uppercase tracking-wider transition sm:block ${
+                    className={`hidden text-[10px] font-extrabold uppercase tracking-wider transition sm:block ${
                       active
-                        ? 'text-[#FF6B35]'
+                        ? 'text-[#009966]'
                         : completed
-                          ? 'text-[#0284C7]'
-                          : 'text-slate-400 group-hover:text-slate-600'
+                          ? 'text-[#0057FF]'
+                          : 'text-slate-400 group-hover:text-[#050A1F]'
                     }`}
                   >
                     {label}

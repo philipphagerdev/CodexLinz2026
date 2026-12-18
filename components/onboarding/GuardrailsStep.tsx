@@ -94,41 +94,41 @@ export function GuardrailsStep(props: Props) {
 
   return (
     <div>
-      {/* Title Row */}
+      {/* Crisp Title Row */}
       <div className="mb-5">
-        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF1EB] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E65522]">
+        <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0057FF] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm">
           <span>01 · Departure & Guardrails</span>
         </div>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl">
+        <h1 className="mt-2 text-2xl font-black tracking-tight text-[#050A1F] sm:text-3xl">
           Where should your adventure take off?
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm font-medium text-slate-600">
           Pick your home base — watch the live 3D globe lock onto your coordinates.
         </p>
       </div>
 
-      {/* Location Elevated Card */}
-      <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+      {/* Location Sharp Elevated Card */}
+      <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
         <div className="flex items-center justify-between gap-2">
           <label
-            className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+            className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#050A1F]"
             htmlFor="origin-search"
           >
-            <MapPin className="h-3.5 w-3.5 text-[#FF6B35]" />
+            <MapPin className="h-3.5 w-3.5 text-[#0057FF]" />
             Starting City
           </label>
           <button
             type="button"
             onClick={rollRandomCity}
-            className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-bold text-[#0284C7] transition hover:bg-sky-100 active:scale-95"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#00B87C]/40 bg-[#E0FAF1] px-3 py-1 text-[11px] font-extrabold text-[#007A52] transition hover:bg-[#00B87C] hover:text-white active:scale-95"
           >
-            <Dices className="h-3.5 w-3.5 text-[#FF6B35]" />
+            <Dices className="h-3.5 w-3.5" />
             Spin Random Start
           </button>
         </div>
 
         <div className="relative mt-2.5">
-          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0284C7]" />
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0057FF]" />
           <input
             id="origin-search"
             value={query}
@@ -136,7 +136,7 @@ export function GuardrailsStep(props: Props) {
             list="atlas-cities"
             placeholder="Search or type any city (e.g. Linz, Vienna, Tokyo)..."
             autoComplete="off"
-            className="w-full rounded-full border-2 border-sky-100 bg-[#F4FAFF] py-2.5 pl-11 pr-5 text-sm font-semibold text-[#0B132B] outline-none transition placeholder:font-normal placeholder:text-slate-400 focus:border-[#0EA5E9] focus:bg-white focus:ring-4 focus:ring-sky-200/50"
+            className="w-full rounded-full border-2 border-slate-200 bg-slate-50/80 py-2.5 pl-11 pr-5 text-sm font-bold text-[#050A1F] outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-[#0057FF] focus:bg-white focus:ring-4 focus:ring-[#0057FF]/15"
           />
           <datalist id="atlas-cities">
             {CITIES.map((city) => (
@@ -157,10 +157,10 @@ export function GuardrailsStep(props: Props) {
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => chooseCity(city)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-extrabold transition ${
                   selected
-                    ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-[0_4px_14px_rgba(14,165,233,0.4)]'
-                    : 'border-sky-200 bg-sky-50/70 text-[#0B132B] hover:border-[#0EA5E9] hover:bg-sky-100'
+                    ? 'border-[#0057FF] bg-[#0057FF] text-white shadow-[0_6px_16px_rgba(0,87,255,0.38)]'
+                    : 'border-slate-200 bg-white text-[#050A1F] hover:border-[#0057FF] hover:text-[#0057FF]'
                 }`}
               >
                 <span aria-hidden="true">{CITY_FLAGS[name] ?? '🌍'}</span>
@@ -181,7 +181,7 @@ export function GuardrailsStep(props: Props) {
                   key={city.name}
                   type="button"
                   onClick={() => chooseCity(city)}
-                  className="rounded-full border border-sky-300 bg-white px-3 py-1 text-xs font-semibold text-[#0284C7] shadow-xs transition hover:bg-sky-50"
+                  className="rounded-full border border-[#0057FF]/40 bg-[#E8F0FF] px-3 py-1 text-xs font-bold text-[#0044CC] transition hover:bg-[#0057FF] hover:text-white"
                 >
                   {city.name}
                 </button>
@@ -190,25 +190,25 @@ export function GuardrailsStep(props: Props) {
           )}
       </div>
 
-      {/* Budget & Duration Interactive Cards */}
+      {/* Budget & Duration Sharp Cards */}
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {/* Budget Card */}
-        <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+        <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="budget"
-              className="text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+              className="text-xs font-extrabold uppercase tracking-wider text-[#050A1F]"
             >
               Max Budget
             </label>
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1EB] px-2.5 py-0.5 text-[11px] font-bold text-[#E65522]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#E0FAF1] px-2.5 py-0.5 text-[11px] font-extrabold text-[#007A52]">
               <span>{tier.emoji}</span>
               <span>{tier.label}</span>
             </span>
           </div>
 
           <div className="mt-2 flex items-center justify-between gap-2">
-            <div className="text-3xl font-extrabold tabular-nums text-[#0B132B]">
+            <div className="text-3xl font-black tabular-nums text-[#050A1F]">
               €{props.budgetEur.toLocaleString('en-IE')}
             </div>
             <div className="flex items-center gap-1">
@@ -216,7 +216,7 @@ export function GuardrailsStep(props: Props) {
                 type="button"
                 aria-label="Decrease budget by 100 euros"
                 onClick={() => props.onBudgetChange(Math.max(300, props.budgetEur - 100))}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-[#050A1F] transition hover:border-[#0057FF] hover:bg-[#0057FF] hover:text-white active:scale-90"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -224,18 +224,17 @@ export function GuardrailsStep(props: Props) {
                 type="button"
                 aria-label="Increase budget by 100 euros"
                 onClick={() => props.onBudgetChange(Math.min(5000, props.budgetEur + 100))}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-[#050A1F] transition hover:border-[#0057FF] hover:bg-[#0057FF] hover:text-white active:scale-90"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          {/* Bright filled progress track + range input */}
           <div className="relative mt-3 flex items-center">
-            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#FF6B35] transition-all duration-150"
+                className="h-full rounded-full bg-gradient-to-r from-[#0057FF] to-[#00B87C] transition-all duration-150"
                 style={{ width: `${budgetPct}%` }}
               />
             </div>
@@ -259,10 +258,10 @@ export function GuardrailsStep(props: Props) {
                   key={value}
                   type="button"
                   onClick={() => props.onBudgetChange(value)}
-                  className={`rounded-full border px-3 py-1 text-xs font-bold transition active:scale-95 ${
+                  className={`rounded-full border-2 px-3 py-1 text-xs font-extrabold transition active:scale-95 ${
                     active
-                      ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-sm'
-                      : 'border-sky-200 bg-sky-50/70 text-[#0369A1] hover:bg-sky-100'
+                      ? 'border-[#0057FF] bg-[#0057FF] text-white shadow-sm'
+                      : 'border-slate-200 bg-white text-[#050A1F] hover:border-[#0057FF] hover:text-[#0057FF]'
                   }`}
                 >
                   €{value.toLocaleString('en-IE')}
@@ -273,30 +272,30 @@ export function GuardrailsStep(props: Props) {
         </div>
 
         {/* Duration Card */}
-        <div className="rounded-3xl border border-sky-200/90 bg-white p-4 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
+        <div className="rounded-3xl border-2 border-slate-200/90 bg-white p-4 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
           <div className="flex items-center justify-between gap-2">
             <label
               htmlFor="duration"
-              className="text-xs font-bold uppercase tracking-wider text-[#0369A1]"
+              className="text-xs font-extrabold uppercase tracking-wider text-[#050A1F]"
             >
               Duration
             </label>
-            <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-[#0284C7]">
+            <span className="rounded-full bg-[#E8F0FF] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0044CC]">
               {estStops} stops planned
             </span>
           </div>
 
           <div className="mt-2 flex items-center justify-between gap-2">
-            <div className="text-3xl font-extrabold tabular-nums text-[#0B132B]">
+            <div className="text-3xl font-black tabular-nums text-[#050A1F]">
               {props.durationDays}
-              <span className="ml-1.5 text-sm font-semibold text-slate-500">days</span>
+              <span className="ml-1.5 text-sm font-bold text-slate-500">days</span>
             </div>
             <div className="flex items-center gap-1">
               <button
                 type="button"
                 aria-label="Decrease duration by 1 day"
                 onClick={() => props.onDurationChange(Math.max(2, props.durationDays - 1))}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-[#050A1F] transition hover:border-[#0057FF] hover:bg-[#0057FF] hover:text-white active:scale-90"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -304,18 +303,17 @@ export function GuardrailsStep(props: Props) {
                 type="button"
                 aria-label="Increase duration by 1 day"
                 onClick={() => props.onDurationChange(Math.min(14, props.durationDays + 1))}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-sky-200 bg-sky-50 text-[#0284C7] transition hover:bg-[#0EA5E9] hover:text-white active:scale-90"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-[#050A1F] transition hover:border-[#0057FF] hover:bg-[#0057FF] hover:text-white active:scale-90"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          {/* Bright filled progress track + range input */}
           <div className="relative mt-3 flex items-center">
-            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-sky-100">
+            <div className="pointer-events-none h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#FF6B35] transition-all duration-150"
+                className="h-full rounded-full bg-gradient-to-r from-[#0057FF] to-[#00B87C] transition-all duration-150"
                 style={{ width: `${durationPct}%` }}
               />
             </div>
@@ -345,10 +343,10 @@ export function GuardrailsStep(props: Props) {
                   key={d}
                   type="button"
                   onClick={() => props.onDurationChange(d)}
-                  className={`rounded-full border px-2.5 py-1 text-xs font-bold transition active:scale-95 ${
+                  className={`rounded-full border-2 px-2.5 py-1 text-xs font-extrabold transition active:scale-95 ${
                     active
-                      ? 'border-[#0284C7] bg-[#0EA5E9] text-white shadow-sm'
-                      : 'border-sky-200 bg-sky-50/70 text-[#0369A1] hover:bg-sky-100'
+                      ? 'border-[#0057FF] bg-[#0057FF] text-white shadow-sm'
+                      : 'border-slate-200 bg-white text-[#050A1F] hover:border-[#0057FF] hover:text-[#0057FF]'
                   }`}
                 >
                   {n}
@@ -359,9 +357,9 @@ export function GuardrailsStep(props: Props) {
         </div>
       </div>
 
-      {/* Sliding Tactile Roundtrip vs One-Way Switch with Live Mini Route Graphic */}
-      <div className="mt-4 rounded-3xl border border-sky-200/90 bg-white p-2.5 shadow-[0_10px_28px_rgba(14,165,233,0.1)]">
-        <div className="relative grid grid-cols-2 gap-1.5 rounded-full bg-sky-50 p-1">
+      {/* Sliding Sharp Roundtrip vs One-Way Switch */}
+      <div className="mt-4 rounded-3xl border-2 border-slate-200/90 bg-white p-2.5 shadow-[0_10px_30px_rgba(5,10,31,0.08)]">
+        <div className="relative grid grid-cols-2 gap-1.5 rounded-full bg-slate-100 p-1">
           {[true, false].map((roundtrip) => {
             const active = props.isRoundtrip === roundtrip;
             return (
@@ -369,8 +367,8 @@ export function GuardrailsStep(props: Props) {
                 key={String(roundtrip)}
                 type="button"
                 onClick={() => props.onRoundtripChange(roundtrip)}
-                className={`relative z-10 flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-bold transition-colors ${
-                  active ? 'text-white' : 'text-[#0369A1] hover:text-[#0B132B]'
+                className={`relative z-10 flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-extrabold transition-colors ${
+                  active ? 'text-white' : 'text-slate-600 hover:text-[#050A1F]'
                 }`}
               >
                 {active && (
@@ -379,8 +377,8 @@ export function GuardrailsStep(props: Props) {
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                     className={`absolute inset-0 -z-10 rounded-full shadow-md ${
                       roundtrip
-                        ? 'bg-gradient-to-r from-[#FF6B35] to-[#FF8A4C]'
-                        : 'bg-gradient-to-r from-[#0EA5E9] to-[#0284C7]'
+                        ? 'bg-[#00B87C] shadow-[0_6px_18px_rgba(0,184,124,0.4)]'
+                        : 'bg-[#0057FF] shadow-[0_6px_18px_rgba(0,87,255,0.4)]'
                     }`}
                   />
                 )}
@@ -396,25 +394,25 @@ export function GuardrailsStep(props: Props) {
         </div>
 
         {/* Live Mini Route Visualization */}
-        <div className="mt-2.5 flex items-center justify-center gap-2 text-xs font-semibold text-slate-600">
-          <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[#0369A1]">
+        <div className="mt-2.5 flex items-center justify-center gap-2 text-xs font-bold text-slate-600">
+          <span className="rounded-full bg-[#E8F0FF] px-2.5 py-0.5 text-[#0044CC]">
             {originCity}
           </span>
-          <Plane className="h-3.5 w-3.5 text-[#0EA5E9]" />
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-slate-700">
+          <Plane className="h-3.5 w-3.5 text-[#0057FF]" />
+          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[#050A1F]">
             {estStops} Mystery Stops
           </span>
           {props.isRoundtrip ? (
             <>
-              <Repeat2 className="h-3.5 w-3.5 text-[#FF6B35]" />
-              <span className="rounded-full bg-[#FFF1EB] px-2.5 py-0.5 text-[#D94E1F]">
+              <Repeat2 className="h-3.5 w-3.5 text-[#00B87C]" />
+              <span className="rounded-full bg-[#E0FAF1] px-2.5 py-0.5 text-[#007A52]">
                 Back to {originCity}
               </span>
             </>
           ) : (
             <>
-              <ArrowRight className="h-3.5 w-3.5 text-[#0EA5E9]" />
-              <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[#0369A1]">
+              <ArrowRight className="h-3.5 w-3.5 text-[#0057FF]" />
+              <span className="rounded-full bg-[#E8F0FF] px-2.5 py-0.5 text-[#0044CC]">
                 New Horizon ✨
               </span>
             </>
@@ -422,14 +420,14 @@ export function GuardrailsStep(props: Props) {
         </div>
       </div>
 
-      {/* Tactile 3D Primary CTA */}
+      {/* Sharp Tactile 3D Primary CTA */}
       <motion.button
         type="button"
         whileHover={{ y: -1 }}
         whileTap={{ y: 2 }}
         disabled={props.isSubmitting}
         onClick={props.onNext}
-        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6B35] to-[#FF8547] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_6px_0_#C84616,0_14px_30px_rgba(255,107,53,0.38)] transition hover:brightness-105 active:shadow-[0_2px_0_#C84616] disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#0057FF] px-6 py-3.5 text-sm font-black tracking-wide text-white shadow-[0_6px_0_#003BB5,0_16px_34px_rgba(0,87,255,0.42)] transition hover:bg-[#004BE0] active:shadow-[0_2px_0_#003BB5] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span>Pick My Travel Vibe</span>
         <ArrowRight className="h-4 w-4" />
