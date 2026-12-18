@@ -117,11 +117,6 @@ export default function HomePage() {
       setPhase('exploring');
 
       void fetchPostcardAsync(nextTrip);
-
-      // Briefly show the full route arcs on the globe, then fly into Stop 1
-      revealTimerRef.current = setTimeout(() => {
-        setActiveStopIndex(0);
-      }, 1400);
     },
     [fetchPostcardAsync]
   );

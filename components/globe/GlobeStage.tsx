@@ -30,7 +30,7 @@ export function GlobeStage({
   onRoutePlaybackEnd,
 }: GlobeStageProps) {
   const canvasRef = useRef<GlobeCanvasHandle | null>(null);
-  const [themeMode, setThemeMode] = useState<GlobeThemeMode>('night');
+  const [themeMode, setThemeMode] = useState<GlobeThemeMode>('day');
   const [isAutoOrbitEnabled, setIsAutoOrbitEnabled] = useState<boolean>(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false);
 

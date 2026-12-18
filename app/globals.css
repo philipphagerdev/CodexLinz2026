@@ -57,6 +57,44 @@ body {
   }
 }
 
+/* Custom sleek Midnight Atlas range sliders */
+input[type="range"].atlas-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].atlas-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #67e8f9, #38bdf8);
+  border: 2px solid #050816;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].atlas-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.9);
+}
+
+input[type="range"].atlas-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #67e8f9, #38bdf8);
+  border: 2px solid #050816;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
 /* Subtle custom dark scrollbar for floating drawers */
 ::-webkit-scrollbar {
   width: 6px;

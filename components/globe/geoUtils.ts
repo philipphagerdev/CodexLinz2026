@@ -22,6 +22,7 @@ export interface GlobeArcDatum {
   stroke: number;
   dashLength: number;
   dashGap: number;
+  dashInitialGap: number;
   dashAnimateTime: number;
   kind: 'outbound' | 'return' | 'scan';
   label: string;
@@ -69,24 +70,20 @@ export function angularDistanceDeg(a: GeoPoint, b: GeoPoint): number {
 }
 
 /**
- * Computes an aesthetically pleasing 3D arc altitude based on leg distance.
- * Short European hops lift cleanly off the globe without looking like towering hoops;
- * long intercontinental flights sweep gracefully across orbit.
+ * Computes a well-proportioned 3D arc altitude based on leg distance.
  */
 export function computeArcAltitude(a: GeoPoint, b: GeoPoint): number {
   const deg = angularDistanceDeg(a, b);
-  return Math.min(0.42, Math.max(0.08, deg * 0.0085 + 0.06));
+  return Math.min(0.42, Math.max(0.09, deg * 0.009 + 0.06));
 }
 
 /**
- * Computes a spherical-mean camera viewpoint framing all route points.
+ * Computes a spherical-mean camera viewpoint framing all route points cleanly.
+ * Uses native globeOffset in GlobeCanvas for desktop drawer clearance so longitude is never distorted.
  */
-export function computeRouteOverview(
-  points: GeoPoint[],
-  desktopOffset: boolean
-): CameraTarget {
+export function computeRouteOverview(points: GeoPoint[]): CameraTarget {
   if (points.length === 0) {
-    return { lat: 36, lng: 12, altitude: 2.2 };
+    return { lat: 42, lng: 10, altitude: 2.1 };
   }
 
   let x = 0;
@@ -111,27 +108,23 @@ export function computeRouteOverview(
     }
   }
 
-  const altitude = Math.min(2.45, Math.max(1.05, 0.72 + maxDist * 0.028));
-  // Shift camera slightly east on desktop so route sits centered in the open left 60% beside Track 3's right drawer
-  const lngOffset = desktopOffset ? Math.min(14, Math.max(4, altitude * 4.8)) : 0;
+  const altitude = Math.min(2.35, Math.max(1.15, 0.82 + maxDist * 0.032));
 
   return {
     lat: centerLat,
-    lng: normalizeLng(centerLng + lngOffset),
+    lng: normalizeLng(centerLng),
     altitude,
   };
 }
 
-export function computeStopFocus(
-  point: GeoPoint,
-  desktopOffset: boolean
-): CameraTarget {
-  const altitude = 0.72;
-  const lngOffset = desktopOffset ? 4.2 : 0;
+/**
+ * Frames a focused stop closely while keeping neighboring route arcs clearly in view.
+ */
+export function computeStopFocus(point: GeoPoint): CameraTarget {
   return {
-    lat: point.lat - 0.6,
-    lng: normalizeLng(point.lng + lngOffset),
-    altitude,
+    lat: point.lat,
+    lng: normalizeLng(point.lng),
+    altitude: 1.05,
   };
 }
 
@@ -149,9 +142,10 @@ export function formatCoordinates(lat: number, lng: number): string {
 }
 
 /**
- * Builds the sequence of route legs for a TripPlan (outbound legs + optional amber roundtrip return leg).
+ * Builds the complete, stable set of route arcs for a TripPlan (outbound + optional amber return leg).
+ * Uses dashInitialGap staggering so legs animate sequentially without thrashing arcsData.
  */
-export function buildTripArcs(trip: TripPlan, visibleCount: number): GlobeArcDatum[] {
+export function buildTripArcs(trip: TripPlan): GlobeArcDatum[] {
   const legs: GlobeArcDatum[] = [];
   let prevPoint: GeoPoint = trip.origin;
   let prevName = trip.origin.name.split(',')[0] ?? trip.origin.name;
@@ -163,12 +157,13 @@ export function buildTripArcs(trip: TripPlan, visibleCount: number): GlobeArcDat
       startLng: prevPoint.lng,
       endLat: stop.lat,
       endLng: stop.lng,
-      color: ['#38bdf8', '#818cf8'],
+      color: ['#38bdf8', '#a855f7'],
       altitude: computeArcAltitude(prevPoint, stop),
-      stroke: 0.72,
-      dashLength: 0.44,
-      dashGap: 0.16,
-      dashAnimateTime: 1650,
+      stroke: 0.85,
+      dashLength: 0.78,
+      dashGap: 0.14,
+      dashInitialGap: idx * 0.25,
+      dashAnimateTime: 2200,
       kind: 'outbound',
       label: `${prevName} → ${stop.city} (${stop.transportFromPrevious.durationLabel})`,
     });
@@ -184,36 +179,34 @@ export function buildTripArcs(trip: TripPlan, visibleCount: number): GlobeArcDat
       startLng: lastStop.lng,
       endLat: trip.origin.lat,
       endLng: trip.origin.lng,
-      color: ['#f59e0b', '#fbbf24'],
-      altitude: Math.min(0.46, computeArcAltitude(lastStop, trip.origin) + 0.04),
-      stroke: 0.68,
-      dashLength: 0.36,
-      dashGap: 0.2,
-      dashAnimateTime: 1950,
+      color: ['#f59e0b', '#fde047'],
+      altitude: Math.min(0.46, computeArcAltitude(lastStop, trip.origin) + 0.05),
+      stroke: 0.8,
+      dashLength: 0.65,
+      dashGap: 0.18,
+      dashInitialGap: trip.stops.length * 0.25,
+      dashAnimateTime: 2500,
       kind: 'return',
       label: `${lastStop.city} ↺ ${trip.origin.name.split(',')[0]} (${trip.returnTransport?.durationLabel ?? 'Return'})`,
     });
   }
 
-  return legs.slice(0, Math.max(0, visibleCount));
+  return legs;
 }
 
 const SCAN_ANCHORS: GeoPoint[] = [
-  { lat: 37.1, lng: -8.67 },   // Algarve
-  { lat: 64.14, lng: -21.94 }, // Reykjavik
-  { lat: 35.68, lng: 139.69 }, // Tokyo
-  { lat: -8.4, lng: 115.18 },  // Bali
-  { lat: 46.54, lng: 12.14 },  // Dolomites
-  { lat: 36.39, lng: 25.46 },  // Santorini
-  { lat: 31.63, lng: -7.98 },  // Marrakech
-  { lat: -33.92, lng: 18.42 }, // Cape Town
-  { lat: 40.71, lng: -74.0 },  // New York
-  { lat: -13.53, lng: -71.97 }, // Cusco
+  { lat: 37.1, lng: -8.67 },
+  { lat: 64.14, lng: -21.94 },
+  { lat: 35.68, lng: 139.69 },
+  { lat: -8.4, lng: 115.18 },
+  { lat: 46.54, lng: 12.14 },
+  { lat: 36.39, lng: 25.46 },
+  { lat: 31.63, lng: -7.98 },
+  { lat: -33.92, lng: 18.42 },
+  { lat: 40.71, lng: -74.0 },
+  { lat: -13.53, lng: -71.97 },
 ];
 
-/**
- * Generates glowing global scanning arcs emanating from origin while the AI crafts the journey.
- */
 export function buildScanningArcs(origin: StartLocation | null): GlobeArcDatum[] {
   const source: GeoPoint = origin ?? { lat: 48.3069, lng: 14.2858 };
   return SCAN_ANCHORS.map((target, idx) => ({
@@ -224,10 +217,11 @@ export function buildScanningArcs(origin: StartLocation | null): GlobeArcDatum[]
     endLng: target.lng,
     color: idx % 2 === 0 ? ['#38bdf8', '#a855f7'] : ['#22d3ee', '#f59e0b'],
     altitude: computeArcAltitude(source, target),
-    stroke: 0.42,
-    dashLength: 0.25,
-    dashGap: 0.55,
-    dashAnimateTime: 950 + (idx % 4) * 220,
+    stroke: 0.48,
+    dashLength: 0.28,
+    dashGap: 0.5,
+    dashInitialGap: idx * 0.15,
+    dashAnimateTime: 950 + (idx % 4) * 200,
     kind: 'scan',
     label: 'Scanning destinations...',
   }));
