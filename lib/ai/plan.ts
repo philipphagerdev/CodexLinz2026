@@ -7,9 +7,12 @@ function transport(a: Pick<Stop, 'lat' | 'lng'>, b: Stop): TripStop['transportFr
   const mode = distance > 650 ? 'flight' : distance > 200 ? 'train' : 'car';
   const hours = mode === 'flight' ? 2 + distance / 750 : distance / (mode === 'train' ? 90 : 55);
   const minutes = Math.max(15, Math.ceil(hours * 4) * 15);
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  const durationText = h > 0 ? (m > 0 ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
   return {
     mode,
-    durationLabel: `${Math.floor(minutes / 60)}h ${minutes % 60}m ${mode}`,
+    durationLabel: `${durationText} ${mode}`,
     estimatedCostEur: Math.round(mode === 'flight' ? 55 + distance * 0.075 : 8 + distance * 0.14),
   };
 }
@@ -51,25 +54,31 @@ export function plan(r: TripRequest, draft: Draft, source: TripPlan['source']): 
     const start = day;
     day += nights;
     const cards = (items: Stop['food'], category: PlaceCardItem['category']) =>
-      items.map((item, j): PlaceCardItem => ({
-        ...item,
-        id: `${i}-${category}-${j}`,
-        category,
-        tagline: item.description.split(/(?<=[.!?]) /)[0],
-        estimatedCostEur: item.estimatedCostEur * (category === 'lodging' ? nights : 1),
-        dayNumber: start + Math.min(j, Math.max(0, nights - 1)),
-        timeOfDay:
-          category === 'lodging'
-            ? 'Overnight'
-            : category === 'food'
-              ? j
-                ? 'Evening'
-                : 'Afternoon'
-              : j
-                ? 'Afternoon'
-                : 'Morning',
-        imageUrl: '',
-      }));
+      items.map((item, j): PlaceCardItem => {
+        const sentences = item.description.split(/(?<=[.!?])\s+/).filter(Boolean);
+        const tagline = sentences[0] ?? item.description;
+        const body = sentences.slice(1).join(' ').trim();
+        return {
+          ...item,
+          id: `${i}-${category}-${j}`,
+          category,
+          tagline,
+          description: body || tagline,
+          estimatedCostEur: item.estimatedCostEur * (category === 'lodging' ? nights : 1),
+          dayNumber: start + Math.min(j, Math.max(0, nights - 1)),
+          timeOfDay:
+            category === 'lodging'
+              ? 'Overnight'
+              : category === 'food'
+                ? j
+                  ? 'Evening'
+                  : 'Afternoon'
+                : j
+                  ? 'Afternoon'
+                  : 'Morning',
+          imageUrl: '',
+        };
+      });
     return {
       ...s,
       id: 'stop-' + i,

@@ -70,6 +70,11 @@ export function TopActionBar({
             >
               {trip.isRoundtrip ? '↺ Roundtrip' : '→ One-Way'}
             </span>
+            {trip.source === 'ai' && (
+              <span className="hidden rounded-full bg-indigo-400/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-200 md:inline">
+                ✨ Live AI
+              </span>
+            )}
             <span>{trip.durationDays} days</span>
             <span className="hidden text-slate-500 sm:inline">·</span>
             <span className="hidden font-medium text-emerald-300 sm:inline">

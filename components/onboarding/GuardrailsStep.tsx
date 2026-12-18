@@ -44,11 +44,15 @@ export function GuardrailsStep(props: Props) {
 
   const handleLocationInput = (value: string) => {
     setQuery(value);
+    const normalized = value.trim().toLowerCase();
     const city = CITIES.find(
-      (item) => item.name.toLowerCase() === value.trim().toLowerCase()
+      (item) =>
+        item.name.toLowerCase() === normalized ||
+        item.name.split(',')[0].trim().toLowerCase() === normalized
     );
-    if (city) chooseCity(city);
-    else if (value.trim()) {
+    if (city) {
+      props.onOriginChange(city);
+    } else if (value.trim()) {
       const [name, ...countryParts] = value.split(',');
       props.onOriginChange({
         name: value.includes(',') ? value.trim() : `${name.trim()}, Custom location`,

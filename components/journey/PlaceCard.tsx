@@ -78,7 +78,9 @@ export function PlaceCard({ item, index }: { item: PlaceCardItem; index: number 
           {item.name}
         </h3>
         <p className="text-sm font-medium text-sky-300">{item.tagline}</p>
-        <p className="text-xs leading-relaxed text-slate-300">{item.description}</p>
+        {item.description.trim() !== item.tagline.trim() && (
+          <p className="text-xs leading-relaxed text-slate-300">{item.description}</p>
+        )}
         <div className="flex flex-wrap gap-1.5 pt-1">
           {item.vibeTags.map((tag, i) => (
             <span
