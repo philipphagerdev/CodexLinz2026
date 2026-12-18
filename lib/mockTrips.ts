@@ -323,8 +323,7 @@ export const MOCK_TRIPS: TripPlan[] = [
     },
     postcardPrompt:
       'Editorial travel postcard illustration of golden Atlantic sea cliffs in Lagos Portugal and glowing Moorish arches of Seville at twilight, midnight blue and amber luxury palette, crisp clean composition, no text',
-    postcardImageUrl:
-      'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=1200&q=80',
+    postcardImageUrl: '/images/globe/hero-coastal.jpg',
     generatedAt: new Date().toISOString(),
     source: 'fallback',
   },

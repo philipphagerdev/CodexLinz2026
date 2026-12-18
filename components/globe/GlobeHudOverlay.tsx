@@ -9,7 +9,6 @@ import {
   Pause,
   Play,
   Plus,
-  Sparkles,
   Sun,
 } from 'lucide-react';
 import type { AppPhase, StartLocation, TripPlan } from '@/types/trip';
@@ -100,7 +99,36 @@ export function GlobeHudOverlay({
         aria-hidden="true"
       />
 
-      {/* Spinning State: Orbital radar + cycling AI discovery status */}
+      {/* Floating AtlasSpin Brand Emblem (onboarding only so exploring leaves top bar free for Track 3) */}
+      <AnimatePresence>
+        {phase === 'onboarding' && (
+          <motion.div
+            key="brand-badge"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3 }}
+            className="pointer-events-none fixed left-5 top-5 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-slate-950/60 px-3.5 py-2 shadow-lg backdrop-blur-xl sm:flex"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/globe/atlasspin-emblem.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain drop-shadow-[0_0_12px_rgba(56,189,248,0.55)]"
+            />
+            <div className="leading-tight">
+              <p className="text-xs font-bold tracking-[0.18em] text-slate-100 uppercase">
+                AtlasSpin
+              </p>
+              <p className="text-[10px] text-sky-300/80">AI Globe Discovery</p>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Spinning State: Celestial astrolabe reticle + cycling AI discovery status */}
       <AnimatePresence>
         {phase === 'spinning' && (
           <motion.div
@@ -111,10 +139,13 @@ export function GlobeHudOverlay({
             transition={{ duration: 0.35 }}
             className="absolute inset-0 flex flex-col items-center justify-center p-6"
           >
-            {/* Subtle luminous orbital radar rings */}
-            <div
-              className="globe-orbit-ring pointer-events-none absolute h-72 w-72 rounded-full border border-sky-400/25 sm:h-96 sm:w-96"
+            {/* Transparent glowing celestial astrolabe compass rose */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/globe/compass-rose.png"
+              alt=""
               aria-hidden="true"
+              className="globe-orbit-ring pointer-events-none absolute h-[340px] w-[340px] select-none object-contain opacity-55 mix-blend-screen sm:h-[460px] sm:w-[460px]"
             />
             <div
               className="globe-orbit-ring-reverse pointer-events-none absolute h-56 w-56 rounded-full border border-indigo-400/20 border-dashed sm:h-72 sm:w-72"
@@ -125,10 +156,17 @@ export function GlobeHudOverlay({
             <div
               role="status"
               aria-live="polite"
-              className="mt-56 flex flex-col items-center gap-2 rounded-2xl border border-sky-400/30 bg-slate-950/80 px-6 py-4 text-center shadow-[0_0_50px_rgba(56,189,248,0.22)] backdrop-blur-xl sm:mt-72"
+              className="mt-64 flex flex-col items-center gap-2 rounded-2xl border border-sky-400/30 bg-slate-950/80 px-6 py-4 text-center shadow-[0_0_50px_rgba(56,189,248,0.22)] backdrop-blur-xl sm:mt-80"
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-sky-400">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/globe/atlasspin-emblem.png"
+                  alt=""
+                  width={18}
+                  height={18}
+                  className="h-4.5 w-4.5 object-contain"
+                />
                 <span>Spinning the Atlas</span>
                 {origin && (
                   <span className="text-slate-400">
